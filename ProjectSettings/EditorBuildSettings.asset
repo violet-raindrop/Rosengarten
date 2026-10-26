@@ -6,7 +6,31 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/TitleScreen.unity
+    guid: 830f0f067e910d34798b9c0453bb38a8
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/CreditScreen.unity
+    guid: dbdc0aa6a73ad804b9c96cd3d807741f
+  - enabled: 1
+    path: Assets/Scenes/GameOver.unity
+    guid: 01f6aad8e89a31249b0775125810c391
+  - enabled: 1
+    path: Assets/Scenes/Win.unity
+    guid: 4d492aca73f378f499a9509b2a207027
+  - enabled: 1
+    path: Assets/Scenes/Controls.unity
+    guid: 61c382569e865d845aaf27df23ebcc0b
+  - enabled: 1
+    path: Assets/Scenes/Controls_KeyboardMouse.unity
+    guid: 7faccbefd5d156a4fa6aa32a413d02e5
+  - enabled: 1
+    path: Assets/Scenes/Controls_Controller.unity
+    guid: eea0d71969b51754f8f0463518626dfd
+  - enabled: 1
+    path: Assets/Scenes/Goal.unity
+    guid: 8c87ef0390d500b4d83bd2b931214b4f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

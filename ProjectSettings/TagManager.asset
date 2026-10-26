@@ -2,8 +2,10 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
-  tags: []
+  serializedVersion: 3
+  tags:
+  - Enemy
+  - Pin
   layers:
   - Default
   - TransparentFX
@@ -11,11 +13,11 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Player
+  - NPC
+  - Enemy
+  - PlayerAttack
+  - EnemyAttack
   - 
   - 
   - 
@@ -41,3 +43,27 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Far-background
+    uniqueID: 4115570583
+    locked: 0
+  - name: Background
+    uniqueID: 2189068327
+    locked: 0
+  - name: Players
+    uniqueID: 3151692207
+    locked: 0
+  - name: NPCs/Enemies
+    uniqueID: 2496991299
+    locked: 0
+  - name: Foreground
+    uniqueID: 1665794569
+    locked: 0
+  - name: Far-foreground
+    uniqueID: 1750100123
+    locked: 0
+  - name: Effects
+    uniqueID: 4142829833
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []

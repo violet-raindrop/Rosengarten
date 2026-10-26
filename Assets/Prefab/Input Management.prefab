@@ -1,0 +1,446 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6250857784477771266
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1436047774694301560}
+  - component: {fileID: 1810918599012098447}
+  m_Layer: 0
+  m_Name: Input Management
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1436047774694301560
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6250857784477771266}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1810918599012098447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6250857784477771266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55e6e0ba36f41fe479a79a62ec60bcee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  playerChar1: {fileID: 0}
+  playerChar2: {fileID: 0}
+  onFirstPlayer: 1
+  canSwap: 1
+  focusedPlayer: {fileID: 0}
+  camera: {fileID: 0}
+  maxPlayerDistance: 2
+  maxEnemyRadius: 2
+  swapAction:
+    m_Name: Swap
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: aefa17eb-679f-4cf3-9278-a76d90b57608
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 2fea40dc-863a-4ac7-8a88-dfc51bb0b3c1
+      m_Path: <Keyboard>/space
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Swap
+      m_Flags: 0
+    - m_Name: 
+      m_Id: d4ff36e8-f9e5-4bc1-bf68-a2637e2db307
+      m_Path: <Gamepad>/rightShoulder
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Swap
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  moveAction:
+    m_Name: Move
+    m_Type: 0
+    m_ExpectedControlType: Vector2
+    m_Id: 7f20f1c6-ba03-4f90-8de4-05c401f2039b
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: db177392-cbc2-45ee-8ecd-0a38c3b4a406
+      m_Path: <Gamepad>/leftStick
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 0
+    - m_Name: WASD
+      m_Id: 4f9e8e2d-bc74-4671-a860-4d2ff7f9ba4e
+      m_Path: 2DVector
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 4
+    - m_Name: up
+      m_Id: 62f8847d-ac38-453e-8bda-ac9e998fd00b
+      m_Path: <Keyboard>/w
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: down
+      m_Id: 4b44f56d-f654-4b26-b330-29d3cf18bcf3
+      m_Path: <Keyboard>/s
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: left
+      m_Id: 3ab8beb4-f609-4057-a055-3e92ee351e2b
+      m_Path: <Keyboard>/a
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: right
+      m_Id: 7540713d-eecf-4e42-9eb3-29a8735ea606
+      m_Path: <Keyboard>/d
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    m_Flags: 0
+    m_Priority: 0
+  dashAction:
+    m_Name: Dash
+    m_Type: 2
+    m_ExpectedControlType: Button
+    m_Id: 449d5537-860d-499d-8a18-9228f0006b75
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 4e747765-b6af-4fb5-9190-e5ded21cd254
+      m_Path: <Keyboard>/leftShift
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Dash
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 5bad16d7-f436-4b9e-8a24-de0b940fa0b2
+      m_Path: <Gamepad>/buttonSouth
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Dash
+      m_Flags: 0
+    m_Flags: 1
+    m_Priority: 0
+  aimAction:
+    m_Name: Aim
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 1a7c42bd-7740-49e0-9629-53178cf1f471
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 7cb4b9b0-2586-4748-a658-68f84eef9d1d
+      m_Path: <Gamepad>/rightStick
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Aim
+      m_Flags: 0
+    - m_Name: 2D Vector
+      m_Id: 66a9420e-4d34-4f20-b7e3-47348a59fefb
+      m_Path: 2DVector
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Aim
+      m_Flags: 4
+    - m_Name: up
+      m_Id: 6cc64443-0574-4d78-b36c-b7f5b9f6f669
+      m_Path: <Keyboard>/upArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Aim
+      m_Flags: 8
+    - m_Name: down
+      m_Id: 01a6fc26-d4a6-4ccb-a671-d490a3f835cd
+      m_Path: <Keyboard>/downArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Aim
+      m_Flags: 8
+    - m_Name: left
+      m_Id: 41db2038-73f4-4304-bcd5-e0a5df65e915
+      m_Path: <Keyboard>/leftArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Aim
+      m_Flags: 8
+    - m_Name: right
+      m_Id: 4a0aafef-1c02-4417-9e2c-8e8aa2dfb7d2
+      m_Path: <Keyboard>/rightArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Aim
+      m_Flags: 8
+    m_Flags: 0
+    m_Priority: 0
+  meleeOneAction:
+    m_Name: Melee One
+    m_Type: 1
+    m_ExpectedControlType: Button
+    m_Id: 78f0289e-1501-43ea-bb6c-ec7756f66637
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: c79d26ed-009e-4722-9ec5-8a2a8f88b16b
+      m_Path: <Gamepad>/buttonWest
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Melee One
+      m_Flags: 0
+    - m_Name: 
+      m_Id: ca1f51b6-4112-49e8-b994-7bcecbd4e607
+      m_Path: <Keyboard>/q
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Melee One
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  meleeTwoAction:
+    m_Name: Melee Two
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 6dcda4b8-b9a5-4946-b91a-2b554f2ff113
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 6b307763-1cdc-4617-852b-370372e573e5
+      m_Path: <Keyboard>/e
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Melee Two
+      m_Flags: 0
+    - m_Name: 
+      m_Id: fe1236f1-0bef-44ce-878d-dd8b1c2eda56
+      m_Path: <Gamepad>/buttonNorth
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Melee Two
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  gunAction:
+    m_Name: Gun
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: f1761f8e-7fb0-4b59-a605-c70058ecb649
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 45b45163-5af2-442d-a314-7b1a15e7fcc3
+      m_Path: <Mouse>/rightButton
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Gun
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 788e58bc-580a-4778-95e2-a3142f358bbd
+      m_Path: <Gamepad>/rightTrigger
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Gun
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  pinAction:
+    m_Name: Pin
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: ad53fff5-4ec0-4750-8057-a6b4b7edf904
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 567fc0e6-fce6-4288-b4b9-ed1a69c4e175
+      m_Path: <Mouse>/leftButton
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Pin
+      m_Flags: 0
+    - m_Name: 
+      m_Id: d7cf537d-ad2f-4f24-9856-3de1de68ef4d
+      m_Path: <Gamepad>/leftTrigger
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Pin
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  focusAction:
+    m_Name: Focus
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 90ac6c76-ec5d-407b-a42e-e6327c8a060a
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 8122ef58-edb8-401a-942f-100408bfaa7f
+      m_Path: <Keyboard>/tab
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Focus
+      m_Flags: 0
+    - m_Name: 
+      m_Id: cf900a21-16ed-451a-b5c6-f54686528e7d
+      m_Path: <Gamepad>/leftShoulder
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Focus
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  focusDecrement:
+    m_Name: Focus Decrement
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: daaca2c7-b877-469d-9bbb-a49f28f2f334
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: b25cd397-459b-48b0-9222-718d927778cb
+      m_Path: <Keyboard>/z
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Focus Decrement
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 2b250f86-9940-4fac-93af-155dd4d9bfbf
+      m_Path: <Gamepad>/dpad/left
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Focus Decrement
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  focusIncrement:
+    m_Name: Focus Increment
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 73a11976-8b43-4787-a5fc-84f9c526ad7e
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 51a1bc13-fc11-4d80-bf6c-74f7dfc8c6dd
+      m_Path: <Keyboard>/c
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Focus Increment
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 771ba137-c744-4687-aeee-355e6b99a6c2
+      m_Path: <Gamepad>/dpad/right
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Focus Increment
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  quitAction:
+    m_Name: Quit
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: cb71f505-224c-4354-89b4-4208a02a137d
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: dea2cdee-fb5f-4e7d-9729-817a94f7c132
+      m_Path: <Keyboard>/escape
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Quit
+      m_Flags: 0
+    - m_Name: 
+      m_Id: e3bd9c35-2d45-4b39-8628-cf6403c558f0
+      m_Path: <Gamepad>/select
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Quit
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  timer: 45
+  focusIndicatorObj: {fileID: 8663262797429266448, guid: 2e0b63ff69fa4db499f1e9ae30353b33, type: 3}
+  maxFocusRadius: 75
+  iframeTimer: 0
+  iFrames: 75
+  hpLossTimer: 0
+  hpLossFrames: 30
+  reloadDuration: 7
+  bulletChar1: {fileID: 6484277831994045780, guid: 731d63226272b124fb7cdacfb8aa8b23, type: 3}
+  bulletChar2: {fileID: 279811231941113676, guid: c01dbd6e21966244087a1d0124182b5a, type: 3}
+  bulletSpeed: 20
+  shootXMagnitude: 0
+  shootYMagnitude: 0
+  shootSound: {fileID: 8300000, guid: 59df10b9dec397c43b27d23728cbe3b9, type: 3}
+  reloadSound: {fileID: 8300000, guid: 167db1abefc7701438647a499968725c, type: 3}
+  emptyMagSound: {fileID: 8300000, guid: 8d7c2e47af07e6b40be2a0239dbac316, type: 3}
