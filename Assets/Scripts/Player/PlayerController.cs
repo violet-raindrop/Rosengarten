@@ -139,7 +139,7 @@ public class PlayerController : MonoBehaviour
         focusIndicator.SetActive(focusedEnemies != null && focusedEnemies.Count > 0);
         if (focused != null && focusIndicator)
         {
-            focusIndicator.transform.position = focused.transform.position + focused.transform.localScale;
+            focusIndicator.transform.position = focused.transform.position + focused.transform.localScale / 3 * 2;
         }
         else {
             if (focusedEnemies != null)
