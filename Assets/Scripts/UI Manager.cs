@@ -33,7 +33,7 @@ public class UIManager : MonoBehaviour
             enemyCount = enemyCounter.getCount();
 
         // setting the indicators to the bool value they represent from the player
-        reloadText.SetActive(!player.gunReady());
+        reloadText.SetActive(!player.gunReady());   
         dashCooldownText.SetActive(!player.dashReady());
 
         // setting timer and enemy count text 

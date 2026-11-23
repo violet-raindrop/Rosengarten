@@ -14,18 +14,22 @@ public class PlayerController : MonoBehaviour
     // Players
     public Player playerChar1;
     public Player playerChar2;
-    public bool onFirstPlayer = true;
-    public bool canSwap = true;
+    [HideInInspector] public bool onFirstPlayer = true;
+    [HideInInspector] public bool canSwap = true;
     public Player focusedPlayer;
-    public CameraFollow camera;
+    public Camera camera;
+    private CameraFollow cameraFollow;
     public float maxPlayerDistance = 3f;
     public float maxEnemyRadius = 4f;
+    [HideInInspector] public List<GameObject> player1Pins;
+    [HideInInspector] public List<GameObject> player2Pins;
 
     // Inputs
     public InputAction swapAction;
     public InputAction moveAction;
     public InputAction dashAction;
-    public InputAction aimAction;
+    public InputAction aimGunAction;
+    public InputAction scratchAction;
     public InputAction meleeOneAction;
     public InputAction meleeTwoAction;
     public InputAction gunAction;
@@ -47,6 +51,9 @@ public class PlayerController : MonoBehaviour
     GameObject focused = null;
     private GameObject focusIndicator;
     public GameObject focusIndicatorObj;
+    private PinCursor pinCursor;
+    public PinCursor pinCursorPrefab;
+    public float deadzoneRadius = 0.25f;
     int focusIndex = 0;
     public float maxFocusRadius = 20;
 
@@ -71,10 +78,14 @@ public class PlayerController : MonoBehaviour
     public AudioClip reloadSound;
     public AudioClip emptyMagSound;
 
+    // pin stuff
+    public PinDisplayList pinDisplay;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         focusedPlayer = playerChar1;
+        cameraFollow = camera.GetComponent<CameraFollow>();
         cameraFocus();
         DetectForFocus();
 
@@ -96,8 +107,55 @@ public class PlayerController : MonoBehaviour
         focusDecrement.Enable();
         focusIncrement.Enable();
         gunAction.Enable();
-        aimAction.Enable();
+        aimGunAction.Enable();
+        scratchAction.Enable();
+        pinAction.Enable();
         quitAction.Enable();
+
+        if (pinCursorPrefab != null) pinCursor = Instantiate(pinCursorPrefab, transform);
+
+        CreatePinList(playerChar1);
+        CreatePinList(playerChar2);
+
+        if (pinDisplay != null) pinDisplay.SendPins(this);
+
+        Debug.Log("Done appending pins");
+    }
+
+    void CreatePinList(Player player)
+    {
+        List<GameObject> pinsList = null;
+
+        if (playerChar1 == player)
+        {
+            player1Pins = new List<GameObject>();
+            pinsList = player1Pins;
+        }
+        else if (playerChar2 == player)
+        {
+            player2Pins = new List<GameObject>();
+            pinsList = player2Pins;
+        } else
+        {
+            Debug.Break();
+        }
+
+        foreach (Pin p in player.pins)
+        {
+            var go = Instantiate(new GameObject(), Vector2.zero, Quaternion.identity, player.transform);
+            go.name = p.name;
+            PinImplementation pinImpl = go.AddComponent<PinImplementation>();
+            pinImpl.pin = p;
+            pinImpl.player = player;
+
+            pinsList.Add(go);
+
+            //pinsList.Add(new GameObject());
+            //pinsList.Last<GameObject>().AddComponent<PinImplementation>().pin = p;
+            //pinsList.Last<GameObject>().name = p.name;
+
+            if (pinsList.Count != 0) Debug.Log(pinsList.Last<GameObject>().GetComponent<PinImplementation>().name + " appened to list");
+        }
     }
 
 
@@ -139,13 +197,17 @@ public class PlayerController : MonoBehaviour
         focusIndicator.SetActive(focusedEnemies != null && focusedEnemies.Count > 0);
         if (focused != null && focusIndicator)
         {
-            focusIndicator.transform.position = focused.transform.position + focused.transform.localScale / 3 * 2;
+            focusIndicator.transform.position = focused.transform.position + (focused.transform.localScale * 0.66f);
+            pinCursor.focusedEnemy = focused;
         }
         else {
             if (focusedEnemies != null)
             {
                 DetectForFocus();
                 if (focusedEnemies.Count == 0) focusIndicator.SetActive(false);
+            } else
+            {
+                pinCursor.focusedEnemy = null;
             }
         }
 
@@ -260,14 +322,73 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        // aiming gun
-        if (aimAction.ReadValue<Vector2>().normalized.x != 0 || aimAction.ReadValue<Vector2>().normalized.y != 0)
+        // aiming gun & pin
+        if (aimGunAction.ReadValue<Vector2>().normalized.x != 0 || aimGunAction.ReadValue<Vector2>().normalized.y != 0)
         {
-            shootXMagnitude = aimAction.ReadValue<Vector2>().normalized.x;
-            shootYMagnitude = aimAction.ReadValue<Vector2>().normalized.y;
-            
+            if (!aimGunAction.WasPerformedThisDynamicUpdate()) return;
+            if (aimGunAction.ReadValue<Vector2>().magnitude >= deadzoneRadius)
+            {
+                shootXMagnitude = aimGunAction.ReadValue<Vector2>().normalized.x;
+                shootYMagnitude = aimGunAction.ReadValue<Vector2>().normalized.y;
+
+            } else
+            {
+                //Vector2 newAim = (aimGunAction.ReadValue<Vector2>().normalized - (Vector2.one * 0.5f)).normalized;
+                //shootXMagnitude = newAim.x;
+                //shootYMagnitude = newAim.y;
+            }
+
+            //pinCursor.ReadInput(new Vector2(shootXMagnitude, shootYMagnitude));
         }
-        
+        pinCursor.ReadInput(scratchAction, pinAction);
+
+        if (pinAction.IsPressed() && scratchAction.ReadValue<Vector2>().magnitude >= 0.75f)
+        {
+            if (focusedPlayer == playerChar1)
+            {
+                foreach (GameObject p in player1Pins)
+                {
+                    p.transform.position = focused.transform.position;
+                    PinImplementation pinImpl = p.GetComponent<PinImplementation>();
+                    Debug.Log("Trying " + p.name);
+                    if (pinImpl.pinOffCooldown() && pinImpl.Try(pinCursor.ReadCursor()))
+                    {
+                        foreach(GameObject q in player1Pins)
+                        {
+                            q.GetComponent<PinImplementation>().ResetTries();
+                        }
+                        break;
+                    }
+                }
+            }
+
+            if (focusedPlayer == playerChar2)
+            {
+                foreach (var p in player2Pins)
+                {
+                    p.transform.position = focused.transform.position;
+                    Debug.Log("Trying " + p.name);
+                    if (p.GetComponent<PinImplementation>().Try(pinCursor.ReadCursor().normalized))
+                    {
+                        foreach (GameObject q in player2Pins)
+                        {
+                            q.GetComponent<PinImplementation>().ResetTries();
+                        }
+                        break;
+                    }
+                }
+            }
+        } else if (pinAction.WasReleasedThisDynamicUpdate())
+        {
+            if (focusedPlayer == playerChar1)
+                foreach (GameObject p in player1Pins)
+                    p.GetComponent<PinImplementation>().ResetTries();
+
+            if (focusedPlayer == playerChar2)
+                foreach (GameObject p in player2Pins)
+                    p.GetComponent<PinImplementation>().ResetTries();
+        }
+
         // shooting gun
         if (gunAction.WasPressedThisFrame())
         {
@@ -337,6 +458,8 @@ public class PlayerController : MonoBehaviour
     // instantiating a hurtbox (projectile)
     public void Shoot()
     {
+        if (reloading) return;
+
         if (focusedPlayer.ammo > 0) {
             --focusedPlayer.ammo;
             focusedPlayer.ammo = Mathf.Clamp(focusedPlayer.ammo, 0, focusedPlayer.magazine);
@@ -389,7 +512,7 @@ public class PlayerController : MonoBehaviour
     // camera management
     private void cameraFocus()
     {
-        camera.pov = focusedPlayer;
+        if (cameraFollow != null) cameraFollow.pov = focusedPlayer;
     }
 
     // simple bool getters

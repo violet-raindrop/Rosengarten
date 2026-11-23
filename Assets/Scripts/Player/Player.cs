@@ -44,6 +44,9 @@ public class Player : MonoBehaviour
     // Animator
     public Animator anim;
 
+    // Pins
+    public Pin[] pins;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

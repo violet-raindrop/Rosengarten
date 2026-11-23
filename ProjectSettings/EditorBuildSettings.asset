@@ -33,4 +33,4 @@ EditorBuildSettings:
     path: Assets/Scenes/Goal.unity
     guid: 8c87ef0390d500b4d83bd2b931214b4f
   m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 1572ae13814939f409eef1e0b3736ea8, type: 3}
