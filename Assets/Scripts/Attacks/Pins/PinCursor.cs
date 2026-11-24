@@ -1,3 +1,4 @@
+using System.Buffers;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,10 +14,15 @@ public class PinCursor : MonoBehaviour
         cursor = Instantiate(cursorIcon, transform);
     }
 
-    public void ReadInput(InputAction aimAction, InputAction pinAction)
+    public void ActivateCursor(bool boolVal = true)
+    {
+
+        cursor.SetActive(boolVal && focusedEnemy != null);
+    }
+
+    public void ReadInput(InputAction aimAction)
     {
         offset = aimAction.ReadValue<Vector2>();
-        cursor.SetActive(pinAction.IsPressed() && focusedEnemy != null); 
     }
 
     public Vector2 ReadCursor()

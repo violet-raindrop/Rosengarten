@@ -2669,7 +2669,19 @@ MonoBehaviour:
     m_ActionId: 0e8ea216-1333-4a55-a3aa-bc2ab1eca9c8
     m_ActionName: 'Fighting/Interact[/DualShock4GamepadHID/buttonEast,/Keyboard/f]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 148414655}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: InputPin
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 6f7a8fdd-1721-472d-bd7a-b6bc96010162
     m_ActionName: 'Fighting/Pin[/Mouse/leftButton,/DualShock4GamepadHID/leftTrigger]'
   - m_PersistentCalls:
@@ -3258,12 +3270,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1688669770312847352, guid: 2c990416d4a3c7f498904550533e0036, type: 3}
       propertyPath: pins.Array.size
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1688669770312847352, guid: 2c990416d4a3c7f498904550533e0036, type: 3}
       propertyPath: 'pins.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: d74bebbe947301b40a0c943b685dcd56, type: 2}
+    - target: {fileID: 1688669770312847352, guid: 2c990416d4a3c7f498904550533e0036, type: 3}
+      propertyPath: 'pins.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 7d7b02d2077d7614abc347639d498555, type: 2}
+    - target: {fileID: 1688669770312847352, guid: 2c990416d4a3c7f498904550533e0036, type: 3}
+      propertyPath: 'pins.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 59dc3a190fac5a640bdff62a25f8d0da, type: 2}
+    - target: {fileID: 1688669770312847352, guid: 2c990416d4a3c7f498904550533e0036, type: 3}
+      propertyPath: 'pins.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e2e0c17284c1d6f408df2386700007d4, type: 2}
     - target: {fileID: 6801875506275210493, guid: 2c990416d4a3c7f498904550533e0036, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.47
@@ -3439,6 +3463,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1810918599012098447, guid: ee256bdf0a284b148a585f7a2057dbb2, type: 3}
+      propertyPath: hpLossGrace
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 1810918599012098447, guid: ee256bdf0a284b148a585f7a2057dbb2, type: 3}
       propertyPath: playerChar1
       value: 
       objectReference: {fileID: 1708934138}
@@ -3460,15 +3488,23 @@ PrefabInstance:
       objectReference: {fileID: 2478252541733767671, guid: 3af7b04bcc2176f4191f4503350a3141, type: 3}
     - target: {fileID: 1810918599012098447, guid: ee256bdf0a284b148a585f7a2057dbb2, type: 3}
       propertyPath: timeBetweenBullets
-      value: 0.15
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 1810918599012098447, guid: ee256bdf0a284b148a585f7a2057dbb2, type: 3}
       propertyPath: aimGunAction.m_Name
       value: Aim Gun
       objectReference: {fileID: 0}
     - target: {fileID: 1810918599012098447, guid: ee256bdf0a284b148a585f7a2057dbb2, type: 3}
+      propertyPath: invincibilityPeriod
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 1810918599012098447, guid: ee256bdf0a284b148a585f7a2057dbb2, type: 3}
       propertyPath: scratchAction.m_Name
       value: Scratch
+      objectReference: {fileID: 0}
+    - target: {fileID: 1810918599012098447, guid: ee256bdf0a284b148a585f7a2057dbb2, type: 3}
+      propertyPath: aimGunAction.m_Processors
+      value: NormalizeVector2
       objectReference: {fileID: 0}
     - target: {fileID: 1810918599012098447, guid: ee256bdf0a284b148a585f7a2057dbb2, type: 3}
       propertyPath: aimAction.m_SingletonActionBindings.Array.size

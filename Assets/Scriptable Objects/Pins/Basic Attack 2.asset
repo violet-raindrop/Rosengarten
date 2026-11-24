@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c89d1e7fdaf64eb4e9d89a4dcbaea3b8, type: 3}
+  m_Name: Basic Attack 2
+  m_EditorClassIdentifier: Assembly-CSharp::Pin
+  name: Basic Attack 2
+  desc: Performs a basic attack
+  icon: {fileID: 21300000, guid: 9909780e1cf75874fafc994c22d35672, type: 3}
+  ATK: 1
+  cooldown: 5
+  usages: 3
+  behaviour: {fileID: 2257046923215679987, guid: af7c8ee4261085549be987736a1dffab, type: 3}
+  input: {fileID: 11400000, guid: 5a3588354a247bf41836b1fa7d0118df, type: 2}

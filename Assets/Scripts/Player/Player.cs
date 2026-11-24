@@ -141,13 +141,13 @@ public class Player : MonoBehaviour
     {
         if (healthChange < 0)
         {
-            if (!controller.canTakeDamage() || !isControlled || isDead)
+            if (!isControlled || isDead)
             {
                 return;
             }
-            else
+            else if (controller.canTakeDamage())
             {
-                controller.StartGracePeriod();
+                StartCoroutine(controller.StartGracePeriod());
                 SFXManager.instance.PlaySFXClip(hurtSound, transform, 1f);
 
                 if (DEF >= healthChange)

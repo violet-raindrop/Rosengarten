@@ -1,11 +1,13 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
-using System.Collections;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public class PinImplementation : MonoBehaviour
 {
     public Pin pin;
     public Player player;
+    static private float timeBetweenTries = 0.15f;
     private PinInput pinInput;
     private float cooldown;
     private float timeStamp;
@@ -14,6 +16,7 @@ public class PinImplementation : MonoBehaviour
     private bool canPerformPin;
     private int totalTries;
     private int tries;
+    static private bool canTry = true;
     private bool triedDirection1;
     private bool triedDirection2;
     private bool triedDirection3;
@@ -86,10 +89,16 @@ public class PinImplementation : MonoBehaviour
             return false;
         }
 
+        if (!canTry)
+        {
+            return false;
+        }
+
         Debug.Log("Trying pin: " + pin.name);
 
         float angle = Mathf.Atan2(aim.y, aim.x);
         bool resetAlarm = false;
+
 
         switch (pin.input.style)
         {
@@ -119,6 +128,8 @@ public class PinImplementation : MonoBehaviour
 
                 if (resetAlarm)
                     ResetTries();
+                else
+                    StartCoroutine(TryCooldown());
 
                 break;
             case InputStyle.Vertical:
@@ -146,6 +157,8 @@ public class PinImplementation : MonoBehaviour
 
                 if (resetAlarm)
                     ResetTries();
+                else
+                    StartCoroutine(TryCooldown());
 
                 break;
             case InputStyle.Clockwise:
@@ -337,5 +350,18 @@ public class PinImplementation : MonoBehaviour
         yield return new WaitForSeconds(cooldown);
 
         canPerformPin = true;
+        usagesLeft = totalUsages;
+    }
+
+    static public IEnumerator TryCooldown()
+    {
+        if (!canTry)
+            yield return new WaitForSeconds(0);
+
+        canTry = false;
+
+        yield return new WaitForSeconds(timeBetweenTries);
+
+        canTry = true;
     }
 }

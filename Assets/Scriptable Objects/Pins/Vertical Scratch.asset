@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pin
   name: Vertical Scratch
   desc: Performs a basic attack
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 85776c865ac78284285ee92e7e678a38, type: 3}
   ATK: 1
   cooldown: 5
   usages: 1

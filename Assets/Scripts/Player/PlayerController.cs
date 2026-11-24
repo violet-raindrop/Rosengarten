@@ -168,12 +168,6 @@ public class PlayerController : MonoBehaviour
             playerChar2.isDead = true;
         }
 
-        if (inGracePeriod)
-            focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(1, 0, 0);
-        else if (inIFrames)
-            focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(0.7f, 0.7f, 1);
-
-
         if (!canSwap) { 
             if (playerChar1 == focusedPlayer && playerChar2.HP > 0)
             {
@@ -253,7 +247,8 @@ public class PlayerController : MonoBehaviour
 
             //pinCursor.ReadInput(new Vector2(shootXMagnitude, shootYMagnitude));
         }
-        pinCursor.ReadInput(scratchAction, pinAction);
+        pinCursor.ReadInput(scratchAction);
+        pinCursor.ActivateCursor(pinAction.IsPressed());
 
         if (pinAction.IsPressed() && scratchAction.ReadValue<Vector2>().magnitude >= 0.75f)
         {
@@ -388,6 +383,8 @@ public class PlayerController : MonoBehaviour
     // character swapping
     public void Swap()
     {
+        bool recolour = false;
+
         if (!canSwap) return;
 
         if (focusedPlayer == null)
@@ -395,7 +392,14 @@ public class PlayerController : MonoBehaviour
             focusedPlayer = playerChar1;
         }
 
-        focusedPlayer.GetComponent<SpriteRenderer>().color = Color.white;
+        var color = focusedPlayer.GetComponent<SpriteRenderer>().color;
+
+        if (color != Color.white)
+        {
+
+            color = Color.white;
+        }
+
 
         if (playerChar2 != null && focusedPlayer == playerChar1)
         {
@@ -405,6 +409,7 @@ public class PlayerController : MonoBehaviour
             focusedPlayer = playerChar1;
         }
 
+        if (recolour) focusedPlayer.GetComponent<SpriteRenderer>().color = color;
         focusedPlayer.rigidbody.linearVelocity = Vector2.zero;
         SFXManager.instance.PlaySFXClip(getFocusedPlayer().swapSound, transform, 1f);
         cameraFocus();
@@ -432,7 +437,7 @@ public class PlayerController : MonoBehaviour
 
     public bool canTakeDamage()
     {
-        return !inGracePeriod && !inIFrames;
+        return ((!inGracePeriod) && (!inIFrames));
     }
 
     public ref Player getFocusedPlayer()
@@ -486,21 +491,23 @@ public class PlayerController : MonoBehaviour
     public IEnumerator StartGracePeriod()
     {
         inGracePeriod = true;
+        focusedPlayer.GetComponent<SpriteRenderer>().color = Color.darkRed;
 
         yield return new WaitForSeconds(hpLossGrace);
 
-        focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1);
+        focusedPlayer.GetComponent<SpriteRenderer>().color = Color.white;
         inGracePeriod = false;
     }
 
     private IEnumerator StartInvincibility()
     {
+        if (canTakeDamage()) focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(0.4f, 1f, 1f);
         inIFrames = true;
 
         yield return new WaitForSeconds(invincibilityPeriod);
 
-        focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1);
         inIFrames = false;
+        if (canTakeDamage()) focusedPlayer.GetComponent<SpriteRenderer>().color = Color.white;
     }
     
     // #########################
@@ -511,10 +518,32 @@ public class PlayerController : MonoBehaviour
     {
         if (context.performed)
         {
-            if (focusedPlayer != playerChar1 && focusedPlayer != playerChar2) { 
-                focusedPlayer = (Randomizer.CreateRandomizer().Next() % 2) == 0 ? playerChar1 : playerChar2;
+
+            //bool recolour = false;
+
+            if (!canSwap) return;
+
+            /*var color = focusedPlayer.GetComponent<SpriteRenderer>().color;
+
+            if (color != Color.white)
+            {
+                focusedPlayer.GetComponent<SpriteRenderer>().color = Color.white;
+            }*/
+
+
+            if (playerChar2 != null && focusedPlayer == playerChar1)
+            {
+                focusedPlayer = playerChar2;
             }
-            Swap();
+            else if (playerChar1 != null && focusedPlayer == playerChar2)
+            {
+                focusedPlayer = playerChar1;
+            }
+
+            //if (recolour) focusedPlayer.GetComponent<SpriteRenderer>().color = color;
+            //focusedPlayer.rigidbody.linearVelocity = Vector2.zero;
+            //SFXManager.instance.PlaySFXClip(getFocusedPlayer().swapSound, transform, 1f);
+            cameraFocus();
         }
     }
 
