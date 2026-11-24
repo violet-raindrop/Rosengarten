@@ -8,6 +8,10 @@ using UnityEngine.SceneManagement;
 using System;
 using UnityEngine.EventSystems;
 using Unity.VisualScripting;
+using UnityEngine.Assertions;
+using Unity.Mathematics;
+using System.Security.Cryptography;
+using NUnit.Framework.Internal;
 
 public class PlayerController : MonoBehaviour
 {
@@ -27,21 +31,13 @@ public class PlayerController : MonoBehaviour
     // Inputs
     public InputAction swapAction;
     public InputAction moveAction;
-    public InputAction dashAction;
     public InputAction aimGunAction;
     public InputAction scratchAction;
-    public InputAction meleeOneAction;
-    public InputAction meleeTwoAction;
-    public InputAction gunAction;
     public InputAction pinAction;
-    public InputAction focusAction;
-    public InputAction focusDecrement;
-    public InputAction focusIncrement;
-    public InputAction quitAction;
 
     // Cooldown for dash
-    public int timer = 45;
-    int OGtimer; // keeps track of what timer was originally
+    public float dashTimer = 45f / 60f;
+    private bool canDash;
 
     // movement vector
     Vector2 moveDirection;
@@ -58,20 +54,21 @@ public class PlayerController : MonoBehaviour
     public float maxFocusRadius = 20;
 
     // Invincibility frames stuff
-    public int iframeTimer;
-    public int iFrames = 60;
-    public int hpLossTimer;
-    public int hpLossFrames = 90; // how many frames hp loss gives i-frames for
+    public float invincibilityPeriod = 1f;
+    public float hpLossGrace = 1.5f; // how many frames hp loss gives i-frames for
+    private bool inGracePeriod;
+    private bool inIFrames;
 
     // Gun reloading
-    public int reloadDuration = 45; // frames
-    private int reloadTimer;
+    public float reloadDuration = 0.75f; // frames
     private bool reloading;
 
     // Gun bullet
     public GameObject bulletChar1;
     public GameObject bulletChar2;
     public float bulletSpeed = 4.0f;
+    public float timeBetweenBullets = 0.25f;
+    private bool canShoot;
     public float shootXMagnitude;
     public float shootYMagnitude;
     public AudioClip shootSound;
@@ -84,33 +81,25 @@ public class PlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        focusedPlayer = playerChar1;
+        if (focusedPlayer == null)
+            focusedPlayer = playerChar1;
+
         cameraFollow = camera.GetComponent<CameraFollow>();
         cameraFocus();
         DetectForFocus();
 
-        hpLossTimer = hpLossFrames;
-        iFrames = Mathf.Clamp(iFrames, 0, timer);
-        iframeTimer = iFrames;
-        OGtimer = timer;
-        reloadTimer = reloadDuration;
-
+        // cooldown booleans
+        canDash = true;
+        canShoot = true;
         reloading = false;
-        reloadTimer = reloadDuration;
+        inIFrames = false;
+        inGracePeriod = false;
 
         moveAction.Enable();
-        dashAction.Enable();
         swapAction.Enable();
-        focusAction.Enable();
-        meleeOneAction.Enable();
-        meleeTwoAction.Enable();
-        focusDecrement.Enable();
-        focusIncrement.Enable();
-        gunAction.Enable();
         aimGunAction.Enable();
         scratchAction.Enable();
         pinAction.Enable();
-        quitAction.Enable();
 
         if (pinCursorPrefab != null) pinCursor = Instantiate(pinCursorPrefab, transform);
 
@@ -179,6 +168,12 @@ public class PlayerController : MonoBehaviour
             playerChar2.isDead = true;
         }
 
+        if (inGracePeriod)
+            focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(1, 0, 0);
+        else if (inIFrames)
+            focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(0.7f, 0.7f, 1);
+
+
         if (!canSwap) { 
             if (playerChar1 == focusedPlayer && playerChar2.HP > 0)
             {
@@ -228,52 +223,6 @@ public class PlayerController : MonoBehaviour
         else 
             playerChar2.Follow(playerChar1);
 
-        // reload timer
-        if (reloading)
-        {
-            reloadTimer = Mathf.Clamp(reloadTimer, 0, reloadDuration);
-            if (reloadTimer == 0)
-            {
-                reloading = false;
-                reloadTimer = reloadDuration;
-                SFXManager.instance.PlaySFXClip(reloadSound, transform, 1f);
-            }
-            --reloadTimer;
-        }
-
-        // dash timer
-        if (timer != OGtimer)
-        {
-            if (timer <= 0) timer = OGtimer;
-            else --timer;
-        }
-
-        // invincibility frame timer 
-        if (iframeTimer != iFrames)
-        {
-            if (iframeTimer <= 0) {
-                iframeTimer = iFrames;
-                focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1);
-            }
-            else
-            {
-                --iframeTimer;
-            }
-        }
-
-        // invincibility frame timer but specifically from hp loss (for the colour)
-        if (hpLossTimer != hpLossFrames)
-        {
-            if (hpLossTimer <= 0) { 
-                hpLossTimer = hpLossFrames;
-                focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1);
-            }
-            else { 
-                --hpLossTimer;
-                focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(1, 0, 0);
-            }
-        }
-
         if (focusedEnemies.Count < 0)
         {
             DetectForFocus();
@@ -283,44 +232,8 @@ public class PlayerController : MonoBehaviour
     // Processing input
     void ProcessInput()
     {
-        // leave
-        if (quitAction.WasPressedThisFrame())
-            SceneManager.LoadScene("TitleScreen");
-
-        if (swapAction.WasPressedThisFrame())
-            Swap();
-
         // assignments
         moveDirection = moveAction.ReadValue<Vector2>().normalized;
-        if (dashAction.WasPressedThisFrame()) 
-        {
-            if (timer == OGtimer)
-            {
-                focusedPlayer.Dash();
-            }
-            --timer;
-        }
-
-        // focusing on enemies
-        if (focusAction.WasPerformedThisDynamicUpdate())
-            DetectForFocus();
-
-        // focus cycling input
-        if (focusedEnemies != null && focusedEnemies.Count > 0)
-        {
-            if (focusDecrement.WasPressedThisFrame())
-            {
-                --focusIndex;
-                if (focusIndex < 0) focusIndex = focusedEnemies.Count - 1;
-                focused = focusedEnemies[focusIndex];
-            }
-            if (focusIncrement.WasPressedThisFrame())
-            {
-                ++focusIndex;
-                if (focusIndex >= focusedEnemies.Count) focusIndex = 0;
-                focused = focusedEnemies[focusIndex];
-            }
-        }
 
         // aiming gun & pin
         if (aimGunAction.ReadValue<Vector2>().normalized.x != 0 || aimGunAction.ReadValue<Vector2>().normalized.y != 0)
@@ -328,8 +241,8 @@ public class PlayerController : MonoBehaviour
             if (!aimGunAction.WasPerformedThisDynamicUpdate()) return;
             if (aimGunAction.ReadValue<Vector2>().magnitude >= deadzoneRadius)
             {
-                shootXMagnitude = aimGunAction.ReadValue<Vector2>().normalized.x;
-                shootYMagnitude = aimGunAction.ReadValue<Vector2>().normalized.y;
+                shootXMagnitude = aimGunAction.ReadValue<Vector2>().x;
+                shootYMagnitude = aimGunAction.ReadValue<Vector2>().y;
 
             } else
             {
@@ -389,28 +302,6 @@ public class PlayerController : MonoBehaviour
                     p.GetComponent<PinImplementation>().ResetTries();
         }
 
-        // shooting gun
-        if (gunAction.WasPressedThisFrame())
-        {
-            if (shootXMagnitude == 0 && shootYMagnitude == 0) shootXMagnitude = 1;
-            if (!reloading) Shoot();
-        }
-
-        // melee attack (violent violet!!!)
-        if (meleeOneAction.WasPressedThisFrame())
-        {
-            focusedPlayer.meleeOneSlash();
-        }
-
-        // melee attack (violent violet!!!)
-        if (meleeTwoAction.WasPressedThisFrame())
-        {
-            if (playerChar1 == focusedPlayer)
-                playerChar2.meleeTwoSlash();
-            else if (playerChar2 == focusedPlayer)
-                playerChar1.meleeTwoSlash();
-        }
-
     }
 
     // based off of https://docs.unity3d.com/ScriptReference/GameObject.FindGameObjectsWithTag.html
@@ -458,9 +349,14 @@ public class PlayerController : MonoBehaviour
     // instantiating a hurtbox (projectile)
     public void Shoot()
     {
-        if (reloading) return;
+        if (reloading || !canShoot) return;
+
+        if (shootXMagnitude == 0 && shootYMagnitude == 0) shootXMagnitude = 1;
 
         if (focusedPlayer.ammo > 0) {
+
+            StartCoroutine(BulletCooldown());
+
             --focusedPlayer.ammo;
             focusedPlayer.ammo = Mathf.Clamp(focusedPlayer.ammo, 0, focusedPlayer.magazine);
 
@@ -483,7 +379,7 @@ public class PlayerController : MonoBehaviour
             SFXManager.instance.PlaySFXClip(shootSound, transform, 1f);
         } else
         {
-            reloading = true;
+            StartCoroutine(StartReload());
             focusedPlayer.ammo = focusedPlayer.magazine;
             SFXManager.instance.PlaySFXClip(emptyMagSound, transform, 1f);
         }
@@ -494,7 +390,12 @@ public class PlayerController : MonoBehaviour
     {
         if (!canSwap) return;
 
-        focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1);
+        if (focusedPlayer == null)
+        {
+            focusedPlayer = playerChar1;
+        }
+
+        focusedPlayer.GetComponent<SpriteRenderer>().color = Color.white;
 
         if (playerChar2 != null && focusedPlayer == playerChar1)
         {
@@ -505,7 +406,7 @@ public class PlayerController : MonoBehaviour
         }
 
         focusedPlayer.rigidbody.linearVelocity = Vector2.zero;
-        SFXManager.instance.PlaySFXClip(focusedPlayer.swapSound, transform, 1f);
+        SFXManager.instance.PlaySFXClip(getFocusedPlayer().swapSound, transform, 1f);
         cameraFocus();
     }
 
@@ -515,30 +416,186 @@ public class PlayerController : MonoBehaviour
         if (cameraFollow != null) cameraFollow.pov = focusedPlayer;
     }
 
-    // simple bool getters
+    // #######
+    // GETTERS
+    // #######
 
     public bool dashReady()
     {
-        return OGtimer == timer;
+        return canDash;
     }
 
     public bool gunReady()
     {
-        return !(focusedPlayer.ammo <= 0);
+        return !reloading;
     }
 
-    public Player getFocusedPlayer()
+    public bool canTakeDamage()
     {
-        return focusedPlayer;
+        return !inGracePeriod && !inIFrames;
     }
 
-    public GameObject getFocusedEnemy()
+    public ref Player getFocusedPlayer()
     {
-        return focused;
+        return ref focusedPlayer;
+    }
+
+    public ref GameObject getFocusedEnemy()
+    {
+        return ref focused;
     }
 
     public Vector2 getMoveDirection() 
     {
-        return moveDirection; 
+        return moveDirection;
+    }
+
+    // #########
+    // COOLDOWNS
+    // #########
+
+    private IEnumerator StartReload()
+    {
+        reloading = true;
+
+        yield return new WaitForSeconds(reloadDuration);
+
+        SFXManager.instance.PlaySFXClip(reloadSound, transform, 1f);
+        reloading = false;
+    }
+    private IEnumerator BulletCooldown()
+    {
+        canShoot = false;
+
+        yield return new WaitForSeconds(timeBetweenBullets);
+
+        canShoot = true;
+    }
+
+    private IEnumerator StartDashCooldown()
+    {
+        canDash = false;
+
+        StartCoroutine(StartInvincibility());
+
+        yield return new WaitForSeconds(dashTimer);
+
+        canDash = true;
+    }
+
+    public IEnumerator StartGracePeriod()
+    {
+        inGracePeriod = true;
+
+        yield return new WaitForSeconds(hpLossGrace);
+
+        focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1);
+        inGracePeriod = false;
+    }
+
+    private IEnumerator StartInvincibility()
+    {
+        inIFrames = true;
+
+        yield return new WaitForSeconds(invincibilityPeriod);
+
+        focusedPlayer.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1);
+        inIFrames = false;
+    }
+    
+    // #########################
+    // PLAYER INPUT METHODS
+    // #########################
+
+    public void InputSwap(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            if (focusedPlayer != playerChar1 && focusedPlayer != playerChar2) { 
+                focusedPlayer = (Randomizer.CreateRandomizer().Next() % 2) == 0 ? playerChar1 : playerChar2;
+            }
+            Swap();
+        }
+    }
+
+    public void InputMeleeOne(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            getFocusedPlayer().meleeOneSlash();
+        }
+    }
+
+    public void InputMeleeTwo(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            if (getFocusedPlayer() == playerChar1)
+            {
+                playerChar2.meleeTwoSlash();
+            } else
+            {
+                playerChar1.meleeTwoSlash();
+            }
+        }
+    }
+
+    public void InputFocus(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            DetectForFocus();
+        }
+    }
+
+    public void InputFocusIncrement(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            if (focusedEnemies != null && focusedEnemies.Count > 0)
+            {
+                ++focusIndex;
+                if (focusIndex >= focusedEnemies.Count) focusIndex = 0;
+                focused = focusedEnemies[focusIndex];
+            }
+        }
+    }
+
+    public void InputFocusDecrement(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            if (focusedEnemies != null && focusedEnemies.Count > 0)
+            {
+                --focusIndex;
+                if (focusIndex < 0) focusIndex = focusedEnemies.Count - 1;
+                focused = focusedEnemies[focusIndex];
+            }
+        }
+    }
+
+    public void InputDash(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            if (dashReady())
+            {
+                focusedPlayer.Dash();
+                StartCoroutine(StartDashCooldown());
+            }
+        }
+    }
+
+    public void InputPin(InputAction.CallbackContext context)
+    {
+
+    }
+
+    public void InputQuit (InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            SceneManager.LoadScene("TitleScreen");
+        }
     }
 }

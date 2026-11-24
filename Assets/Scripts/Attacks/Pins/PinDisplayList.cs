@@ -23,31 +23,31 @@ public class PinDisplayList : MonoBehaviour
 
     void CreatePinDisplay(PinImplementation pinImpl, GameObject parentObj)
     {
-        PinDisplay pin = Instantiate(new PinDisplay(), Vector2.zero, Quaternion.identity, parentObj.transform);
+        PinDisplay pin = Instantiate(new PinDisplay(pinImpl), Vector2.zero, Quaternion.identity, parentObj.transform);
 
         if (pin.GetComponent<RectTransform>() == null) pin.AddComponent<RectTransform>();
         if (pin.GetComponent<CanvasRenderer>() == null) pin.AddComponent<CanvasRenderer>();
         if (pin.GetComponent<Image>() == null) pin.AddComponent<Image>().sprite = pinImpl.pin.icon;
-        pin.SetPin(pinImpl);
     }
 
     void CreateListDisplay(List<GameObject> pins, GameObject parentDisplay)
     {
         foreach (GameObject pin in pins) {
-            GameObject maskObj = Instantiate(new GameObject(), Vector2.zero, Quaternion.identity, parentDisplay.transform);
+            /*GameObject maskObj = Instantiate(new GameObject(), Vector2.zero, Quaternion.identity, parentDisplay.transform);
             maskObj.AddComponent<CanvasRenderer>();
-            maskObj.AddComponent<RectTransform>();
+            maskObj.AddComponent<RectTransform>().localScale = new Vector3(100, 100, 1);
+            maskObj.GetComponent<RectTransform>().localPosition = Vector3.zero;
             maskObj.AddComponent<Image>().sprite = mask;
-            maskObj.AddComponent<Mask>();
+            maskObj.AddComponent<Mask>();*/
 
-            CreatePinDisplay(pin.GetComponent<PinImplementation>(), maskObj);
+            CreatePinDisplay(pin.GetComponent<PinImplementation>(), parentDisplay);
 
-            GameObject shadeObj = Instantiate(new GameObject(), Vector2.zero, Quaternion.identity, maskObj.transform);
+            /*GameObject shadeObj = Instantiate(new GameObject(), Vector2.zero, Quaternion.identity, maskObj.transform);
             GameObject lightObj = Instantiate(new GameObject(), Vector2.zero, Quaternion.identity, maskObj.transform);
             shadeObj.AddComponent<CanvasRenderer>();
             shadeObj.AddComponent<Image>().sprite = shading;
             lightObj.AddComponent<CanvasRenderer>();
-            lightObj.AddComponent<Image>().sprite = lighting;
+            lightObj.AddComponent<Image>().sprite = lighting;*/
         }   
     }
 

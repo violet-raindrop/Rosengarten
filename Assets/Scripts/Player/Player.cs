@@ -2,7 +2,10 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using System.Collections;
 
+[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class Player : MonoBehaviour
 {
 
@@ -26,8 +29,7 @@ public class Player : MonoBehaviour
     public AudioClip swapSound;
 
     // Slash stuff
-    public int slashCooldown = 30;
-    int slashTimer;
+    public float slashCooldown = 0.5f;
     bool canSlash;
     public GameObject meleeSlashOne;
 
@@ -54,7 +56,6 @@ public class Player : MonoBehaviour
         meleeDirection = moveDirection = controller.getMoveDirection();
 
         canSlash = true;
-        slashTimer = slashCooldown;
 
         HP = maxHP;
         healthBar.SetMaxHealth(maxHP);
@@ -73,22 +74,13 @@ public class Player : MonoBehaviour
             else moveDirection = rigidbody.linearVelocity;
 
         isDead = HP <= 0;
+
+        Animate();
     }
 
     void FixedUpdate ()
     {
-        // slash timer
-        if (slashTimer <= 0)
-        {
-            slashTimer = slashCooldown;
-            canSlash = true;
-        } else if (slashTimer < slashCooldown)
-        {
-            --slashTimer;
-        }
-
         Move();
-        Animate();
     }
 
     public void Move()
@@ -149,13 +141,13 @@ public class Player : MonoBehaviour
     {
         if (healthChange < 0)
         {
-            if (controller.hpLossFrames != controller.hpLossTimer || !isControlled || isDead)
+            if (!controller.canTakeDamage() || !isControlled || isDead)
             {
                 return;
             }
             else
             {
-                --controller.hpLossTimer;
+                controller.StartGracePeriod();
                 SFXManager.instance.PlaySFXClip(hurtSound, transform, 1f);
 
                 if (DEF >= healthChange)
@@ -191,7 +183,8 @@ public class Player : MonoBehaviour
     // keep players close to each other
     public void Follow(Player targetChar)
     {
-        if (isControlled || isDead || !canSlash) return;
+        //if (isControlled || isDead || !canSlash) return;
+        if (isControlled || isDead ) return;
 
         Vector2 distance = targetChar.transform.position - transform.position;
 
@@ -212,10 +205,8 @@ public class Player : MonoBehaviour
     public void meleeOneSlash()
     {
         if (!canSlash) return;
-        if (slashTimer >= slashCooldown)
-            --slashTimer;
-        else
-            return;
+        
+        StartCoroutine(StartSlashCooldown());
 
         SFXManager.instance.PlaySFXClip(meleeSound, transform, 1f);
 
@@ -229,10 +220,8 @@ public class Player : MonoBehaviour
     public void meleeTwoSlash()
     {
         if (!canSlash || isDead || controller.getFocusedEnemy() == null) return;
-        if (slashTimer >= slashCooldown)
-            --slashTimer;
-        else
-            return;
+
+        StartCoroutine(StartSlashCooldown());
 
         SFXManager.instance.PlaySFXClip(meleeSound, transform, 1f);
 
@@ -251,5 +240,14 @@ public class Player : MonoBehaviour
         if (isDead) return;
         isDead = true;
         rigidbody.linearVelocity = Vector2.zero;
+    }
+
+    private IEnumerator StartSlashCooldown()
+    {
+        canSlash = false;
+
+        yield return new WaitForSeconds(slashCooldown);
+
+        canSlash = true;
     }
 }
