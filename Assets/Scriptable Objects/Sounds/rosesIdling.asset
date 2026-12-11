@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b15c5fb469685df4d994ba306317df69, type: 3}
-  m_Name: battleMusic
+  m_Name: rosesIdling
   m_EditorClassIdentifier: Assembly-CSharp::Sound
-  soundName: battleMusic
+  soundName: Roses Idling
   sfx: {fileID: 8300000, guid: a0ab18a2a0978cd44962c37ce6198f65, type: 3}
   type: 0
   loop: 1

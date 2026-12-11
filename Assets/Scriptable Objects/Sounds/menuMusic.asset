@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b15c5fb469685df4d994ba306317df69, type: 3}
   m_Name: menuMusic
   m_EditorClassIdentifier: Assembly-CSharp::Sound
-  soundName: menuMusic
+  soundName: Rose
   sfx: {fileID: 8300000, guid: 618154b00309d614498a0e2b06f4edce, type: 3}
   type: 0
   loop: 1

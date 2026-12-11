@@ -23,14 +23,9 @@ public class SFXManager : MonoBehaviour
     // list of all available sounds (scripted objects)
     public List<Sound> sounds;
 
-    // this bool ensures that the manager is playing music
-    private bool hasPlayedMusic;
-
     // more singleton shenanigans
     private void Awake()
     {
-        hasPlayedMusic = false;
-
         // die if already exists, otherwise audio manager is this
         if (instance == null)
         {
@@ -52,16 +47,6 @@ public class SFXManager : MonoBehaviour
             musicVolume = (PlayerPrefs.GetInt("musicVolume") * masterVolume) / 100;
         if (PlayerPrefs.HasKey("SFXVolume"))
             sfxVolume = (PlayerPrefs.GetInt("SFXVolume") * masterVolume) / 100;
-
-        if (!hasPlayedMusic) foreach (Sound s in sounds)
-        {
-            if (s.type == SoundType.Music && s.loop)
-            {
-                Play(s.soundName, transform);
-                hasPlayedMusic = true;
-                break;
-            }
-        }
     }
 
     // instanitating (playing) a sound 
@@ -69,9 +54,6 @@ public class SFXManager : MonoBehaviour
     {
         if (instance == null)
             instance = new SFXManager();
-
-        // new sound
-        AudioSource audioSource = Instantiate(instance.soundFXObject, spawnTransform.position, Quaternion.identity, instance.transform);
 
         // searching for sound by the passed key (string)
         Sound sound = null;
@@ -86,6 +68,24 @@ public class SFXManager : MonoBehaviour
         }
 
         // NOT FOUND
+        if (sound == null)
+        {
+            Debug.Log("failed to play sound: invalid name");
+            return;
+        }
+        else
+            Play(sound, spawnTransform);
+    }
+
+    static public void Play(Sound sound, Transform spawnTransform)
+    {
+        if (instance == null)
+            instance = new SFXManager();
+
+        // new sound
+        AudioSource audioSource = Instantiate(instance.soundFXObject, spawnTransform.position, Quaternion.identity, instance.transform);
+
+        // null sound
         if (sound == null)
         {
             Debug.Log("failed to play sound: invalid name");
