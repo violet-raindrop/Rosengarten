@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b15c5fb469685df4d994ba306317df69, type: 3}
   m_Name: dash
   m_EditorClassIdentifier: Assembly-CSharp::Sound
-  soundName: 
-  sfx: {fileID: 0}
-  type: 0
+  soundName: dash
+  sfx: {fileID: 8300000, guid: 313f137dc0ee8d4448593db3eee5acae, type: 3}
+  type: 1
   loop: 0
-  volume: 0
+  volume: 1

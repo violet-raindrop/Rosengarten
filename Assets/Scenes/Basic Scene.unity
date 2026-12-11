@@ -161,6 +161,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 43f97b31abe71ae4eada5afbe2992384, type: 2}
   - {fileID: 11400000, guid: cfd24579d6b461540ae675af99dcbc97, type: 2}
   - {fileID: 11400000, guid: d5ba222af7b3fb544b2ee4c68f1c99bd, type: 2}
+  - {fileID: 11400000, guid: 9fe7828c3cdf3104291f78e8e4ff8282, type: 2}
+  - {fileID: 11400000, guid: 56c030c0ce4389844aa18a68d9efa11b, type: 2}
 --- !u!4 &17381257
 Transform:
   m_ObjectHideFlags: 0
@@ -173,8 +175,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2011660450}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &34639724
@@ -2722,7 +2723,7 @@ Transform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 17381257}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2072064247
 GameObject:
@@ -3372,7 +3373,7 @@ PrefabInstance:
       objectReference: {fileID: 2478252541733767671, guid: 3af7b04bcc2176f4191f4503350a3141, type: 3}
     - target: {fileID: 1810918599012098447, guid: ee256bdf0a284b148a585f7a2057dbb2, type: 3}
       propertyPath: timeBetweenBullets
-      value: 0.05
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 1810918599012098447, guid: ee256bdf0a284b148a585f7a2057dbb2, type: 3}
       propertyPath: aimGunAction.m_Name
@@ -3608,6 +3609,7 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 2011660450}
   - {fileID: 17381257}
   - {fileID: 8959567462473441579}
   - {fileID: 9132674789074737381}
