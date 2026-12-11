@@ -71,9 +71,6 @@ public class PlayerController : MonoBehaviour
     private bool canShoot;
     public float shootXMagnitude;
     public float shootYMagnitude;
-    public AudioClip shootSound;
-    public AudioClip reloadSound;
-    public AudioClip emptyMagSound;
 
     // pin stuff
     public PinDisplayList pinDisplay;
@@ -371,12 +368,12 @@ public class PlayerController : MonoBehaviour
                 b.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(shootXMagnitude, shootYMagnitude) * bulletSpeed;
             }
 
-            SFXManager.instance.PlaySFXClip(shootSound, transform, 1f);
+            SFXManager.Play("shoot", transform);
         } else
         {
             StartCoroutine(StartReload());
             focusedPlayer.ammo = focusedPlayer.magazine;
-            SFXManager.instance.PlaySFXClip(emptyMagSound, transform, 1f);
+            SFXManager.Play("emptyMag", transform);
         }
     }
 
@@ -411,7 +408,7 @@ public class PlayerController : MonoBehaviour
 
         if (recolour) focusedPlayer.GetComponent<SpriteRenderer>().color = color;
         focusedPlayer.rigidbody.linearVelocity = Vector2.zero;
-        SFXManager.instance.PlaySFXClip(getFocusedPlayer().swapSound, transform, 1f);
+        SFXManager.Play("swap", transform);
         cameraFocus();
     }
 
@@ -465,7 +462,7 @@ public class PlayerController : MonoBehaviour
 
         yield return new WaitForSeconds(reloadDuration);
 
-        SFXManager.instance.PlaySFXClip(reloadSound, transform, 1f);
+        SFXManager.Play("reload", transform);
         reloading = false;
     }
     private IEnumerator BulletCooldown()

@@ -133,7 +133,7 @@ public class Enemy : MonoBehaviour
         {
             if (counter != null) counter.decrementCounter();
             countedDown = true;
-            SFXManager.instance.PlaySFXClip(dieSound, transform, 1f);
+            SFXManager.Play("slimeDie", transform);
             Destroy(gameObject, 2);
         }
         isDead = true;

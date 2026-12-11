@@ -107,7 +107,7 @@ public class Player : MonoBehaviour
             moveDirection.x * dashScalar,
             moveDirection.y * dashScalar)
         );
-        SFXManager.instance.PlaySFXClip(dashSound, transform, 1f);
+        SFXManager.Play("dash", transform);
     }
 
     // For animation
@@ -148,7 +148,7 @@ public class Player : MonoBehaviour
             else if (controller.canTakeDamage())
             {
                 StartCoroutine(controller.StartGracePeriod());
-                SFXManager.instance.PlaySFXClip(hurtSound, transform, 1f);
+                SFXManager.Play("hurt", transform);
 
                 if (DEF >= healthChange)
                     HP += -1;
@@ -208,7 +208,7 @@ public class Player : MonoBehaviour
         
         StartCoroutine(StartSlashCooldown());
 
-        SFXManager.instance.PlaySFXClip(meleeSound, transform, 1f);
+        SFXManager.Play("melee", transform);
 
         float angle = Vector2.SignedAngle(new Vector2(1, 0), meleeDirection.normalized);
         GameObject v = Instantiate(meleeSlashOne, transform.position, transform.rotation, transform);
@@ -223,7 +223,7 @@ public class Player : MonoBehaviour
 
         StartCoroutine(StartSlashCooldown());
 
-        SFXManager.instance.PlaySFXClip(meleeSound, transform, 1f);
+        SFXManager.Play("melee", transform);
 
         Vector2 distance = controller.getFocusedEnemy().transform.position - transform.position;
         if (distance.magnitude > controller.maxEnemyRadius)
