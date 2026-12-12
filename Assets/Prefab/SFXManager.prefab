@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6014320015324988362
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5991222504387393922}
+  - component: {fileID: 1336082622129094680}
+  m_Layer: 0
+  m_Name: SFXManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5991222504387393922
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6014320015324988362}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1336082622129094680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6014320015324988362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81d31d33eed6985499f02e68c8b88e8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SFXManager
+  masterVolume: 1
+  musicVolume: 1
+  sfxVolume: 1
+  soundFXObject: {fileID: 8056452683210046696, guid: 3b7ee04b523d9c641ae9a0d7ce85de13, type: 3}
+  sounds:
+  - {fileID: 11400000, guid: 53f703ccfb603a94f842695d97f69939, type: 2}
+  - {fileID: 11400000, guid: 262cc8128afe1854db588900af5545bd, type: 2}
+  - {fileID: 11400000, guid: 70c21acca947c2249b287446670c551b, type: 2}
+  - {fileID: 11400000, guid: 5411a2c3daaf3be42889955ed918d10a, type: 2}
+  - {fileID: 11400000, guid: 44def4aabc0ffda4a89a536951af3b5c, type: 2}
+  - {fileID: 11400000, guid: 43f97b31abe71ae4eada5afbe2992384, type: 2}
+  - {fileID: 11400000, guid: cfd24579d6b461540ae675af99dcbc97, type: 2}
+  - {fileID: 11400000, guid: d5ba222af7b3fb544b2ee4c68f1c99bd, type: 2}
+  - {fileID: 11400000, guid: 9fe7828c3cdf3104291f78e8e4ff8282, type: 2}
+  - {fileID: 11400000, guid: 56c030c0ce4389844aa18a68d9efa11b, type: 2}
+  - {fileID: 11400000, guid: 1997c42d09ba08e4584869dacb5fac9a, type: 2}

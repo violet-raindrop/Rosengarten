@@ -9,6 +9,7 @@ public abstract class InitializeScene : MonoBehaviour
     void Start()
     {
         InitializeLevel();
+        if (SFXManager.musicIsPlaying()) SFXManager.stopMusic();
         SFXManager.Play(musicName, transform);
         Destroy(gameObject);
     }

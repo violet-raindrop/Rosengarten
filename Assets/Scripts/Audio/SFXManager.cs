@@ -112,4 +112,32 @@ public class SFXManager : MonoBehaviour
             Destroy(audioSource.gameObject, clipLength);
         } 
     }
+
+    static public bool musicIsPlaying ()
+    {
+        if (instance != null)
+            foreach (Transform child in instance.transform)
+            {
+                AudioSource sound = child.GetComponent<AudioSource>();
+
+                if (sound.isPlaying && sound.loop) return true;
+            }
+        return false;
+    }
+
+    static public void stopMusic()
+    {
+        foreach (Transform child in instance.transform)
+        {
+            AudioSource sound = child.GetComponent<AudioSource>();
+
+            if (sound.loop) Destroy(child.gameObject);
+        }
+    }
+
+    static public void stopAllSounds()
+    {
+        foreach (Transform child in instance.transform)
+            Destroy(child.gameObject);
+    }
 }

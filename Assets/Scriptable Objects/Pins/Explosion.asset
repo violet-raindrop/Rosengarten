@@ -17,7 +17,7 @@ MonoBehaviour:
   icon: {fileID: -6470876678643875758, guid: 4b33605aac0887b4a84a7da01d8efc84, type: 3}
   ATK: 2
   cooldown: 10
-  usages: 5
+  usages: 1
   behaviour: {fileID: 2257046923215679987, guid: 9cc7d352f0d2a0b4d9b2c15771d91535, type: 3}
   input: {fileID: 11400000, guid: 5a2548944c192124e947497e7e2e6dbe, type: 2}
   soundEffect: slimeDie

@@ -3,12 +3,12 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System.Linq;
 
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(Rigidbody2D))]
 public class Player : MonoBehaviour
 {
-
     public bool isControlled = false;
     public bool isDead = false;
     public PlayerController controller;
@@ -21,6 +21,7 @@ public class Player : MonoBehaviour
     public int DEF = 0;
     public int magazine = 12;
     public int ammo;
+    public int basicSlashes;
 
     // Sounds
     public AudioClip dashSound;
@@ -32,6 +33,7 @@ public class Player : MonoBehaviour
     public float slashCooldown = 0.5f;
     bool canSlash;
     public GameObject meleeSlashOne;
+    public AttackString basicAttackString;
 
     // Movement (magnitude of forces)
     public float moveScalar = 45.0f;
@@ -56,6 +58,7 @@ public class Player : MonoBehaviour
         meleeDirection = moveDirection = controller.getMoveDirection();
 
         canSlash = true;
+        basicSlashes = basicAttackString.attacks.Length;
 
         HP = maxHP;
         healthBar.SetMaxHealth(maxHP);
@@ -205,16 +208,22 @@ public class Player : MonoBehaviour
     public void meleeOneSlash()
     {
         if (!canSlash) return;
-        
-        StartCoroutine(StartSlashCooldown());
 
         SFXManager.Play("melee", transform);
 
         float angle = Vector2.SignedAngle(new Vector2(1, 0), meleeDirection.normalized);
-        GameObject v = Instantiate(meleeSlashOne, transform.position, transform.rotation, transform);
-        v.GetComponent<MeleeAttack>().SetDamage(ATK * 3);
+        MeleeAttack v = Instantiate(basicAttackString.attacks[basicAttackString.attacks.Length - basicSlashes], 
+            transform.position, transform.rotation, transform);
+        v.SetDamage(ATK * 3);
         v.transform.Rotate(0, 0, angle);
         rigidbody.linearVelocity *= 0.5f;
+
+        --basicSlashes;
+        if (basicSlashes == 0)
+        {
+            StartCoroutine(StartSlashCooldown());
+            basicSlashes = basicAttackString.attacks.Length;
+        }
     }
 
     public void meleeTwoSlash()

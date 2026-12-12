@@ -18,7 +18,7 @@ MonoBehaviour:
   ATK: 10
   cooldown: 5
   usages: 1
-  behaviour: {fileID: 0}
+  behaviour: {fileID: -4033017994534847785, guid: 931b2770bafa52845b09b2edb4e27ea5, type: 3}
   input: {fileID: 11400000, guid: 5a3588354a247bf41836b1fa7d0118df, type: 2}
   soundEffect: bubble
   timeBetweenUses: 0.15
