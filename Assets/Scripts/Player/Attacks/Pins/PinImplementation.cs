@@ -7,7 +7,7 @@ public class PinImplementation : MonoBehaviour
 {
     public Pin pin;
     public Player player;
-    static private float timeBetweenTries = 0.15f;
+    private float timeBetweenTries;
     private PinInput pinInput;
     private float cooldown;
     private float timeStamp;
@@ -16,7 +16,12 @@ public class PinImplementation : MonoBehaviour
     private bool canPerformPin;
     private int totalTries;
     private int tries;
-    static private bool canTry = true;
+    static private bool canTryVertical = true;
+    static private bool canTryHorizontal = true;
+    static private bool canTryRotational = true;
+    static private bool canTryTap = true;
+    static private bool canTryScratch = true;
+    [HideInInspector] public bool canTry = true;
     private bool triedDirection1;
     private bool triedDirection2;
     private bool triedDirection3;
@@ -35,7 +40,9 @@ public class PinImplementation : MonoBehaviour
         totalUsages = pin.usages;
         usagesLeft = totalUsages;
         pinInput = pin.input;
+        timeBetweenTries = pin.timeBetweenUses;
         canPerformPin = true;
+        canTry = true;
         
         switch (pin.input.style)
         {
@@ -301,8 +308,8 @@ public class PinImplementation : MonoBehaviour
             return true;
         } else
         {
-            return false;
             Debug.Log("Pin failed: " + pin.name);
+            return false;
         }
     }
 
@@ -323,11 +330,10 @@ public class PinImplementation : MonoBehaviour
 
         pin.behaviour.performPin(pin, transform.position, player);
         --usagesLeft;
+        SFXManager.Play(pin.soundEffect, transform);
 
         if (usagesLeft <= 0)
         {
-            //canPerformPin = false;
-            //timeStamp = Time.time + cooldown * 60;
             StartCoroutine(StartCooldown());
         }
 
@@ -353,15 +359,12 @@ public class PinImplementation : MonoBehaviour
         usagesLeft = totalUsages;
     }
 
-    static public IEnumerator TryCooldown()
+    public IEnumerator TryCooldown()
     {
-        if (!canTry)
-            yield return new WaitForSeconds(0);
-
         canTry = false;
 
-        yield return new WaitForSeconds(timeBetweenTries);
+            yield return new WaitForSeconds(timeBetweenTries);
 
-        canTry = true;
+            canTry = true;
     }
 }

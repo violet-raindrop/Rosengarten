@@ -60,7 +60,7 @@ public class PlayerController : MonoBehaviour
     private bool inIFrames;
 
     // Gun reloading
-    public float reloadDuration = 0.75f; // frames
+    public float reloadDuration = 0.75f; // seconds
     private bool reloading;
 
     // Gun bullet
@@ -234,14 +234,7 @@ public class PlayerController : MonoBehaviour
                 shootXMagnitude = aimGunAction.ReadValue<Vector2>().x;
                 shootYMagnitude = aimGunAction.ReadValue<Vector2>().y;
 
-            } else
-            {
-                //Vector2 newAim = (aimGunAction.ReadValue<Vector2>().normalized - (Vector2.one * 0.5f)).normalized;
-                //shootXMagnitude = newAim.x;
-                //shootYMagnitude = newAim.y;
-            }
-
-            //pinCursor.ReadInput(new Vector2(shootXMagnitude, shootYMagnitude));
+            } 
         }
         pinCursor.ReadInput(scratchAction);
         pinCursor.ActivateCursor(pinAction.IsPressed());
@@ -259,9 +252,9 @@ public class PlayerController : MonoBehaviour
                     {
                         foreach(GameObject q in player1Pins)
                         {
-                            q.GetComponent<PinImplementation>().ResetTries();
+                            if (q.GetComponent<PinImplementation>().pin.input == p.GetComponent<PinImplementation>().pin.input)
+                                q.GetComponent<PinImplementation>().ResetTries();
                         }
-                        break;
                     }
                 }
             }
@@ -276,9 +269,9 @@ public class PlayerController : MonoBehaviour
                     {
                         foreach (GameObject q in player2Pins)
                         {
-                            q.GetComponent<PinImplementation>().ResetTries();
+                            if (q.GetComponent<PinImplementation>().pin.input == p.GetComponent<PinImplementation>().pin.input)
+                                q.GetComponent<PinImplementation>().ResetTries();
                         }
-                        break;
                     }
                 }
             }

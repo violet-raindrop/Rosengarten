@@ -13,4 +13,6 @@ public class Pin : ScriptableObject
     public int usages;
     public PinBehaviour behaviour;
     public PinInput input;
+    public string soundEffect;
+    public float timeBetweenUses = 0.15f;
 }

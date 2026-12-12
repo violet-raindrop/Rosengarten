@@ -30,9 +30,9 @@ public class PinDisplay : MonoBehaviour
         if (pinImpl != null) usesLeft.text = pinImpl.getUsagesLeft().ToString();
         else return;
 
-        if (pinImpl.getUsagesLeft() < 0)
+        if (!pinImpl.pinOffCooldown())
         {
-            icon.color = new Vector4(0.1f, 0.1f, 0.1f, 0.5f);
+            icon.color = new Vector4(0.6f, 0.6f, 0.6f, 0.7f);
         }
         else
         {

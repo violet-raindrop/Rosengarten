@@ -151,7 +151,7 @@ MonoBehaviour:
   masterVolume: 1
   musicVolume: 1
   sfxVolume: 1
-  soundFXObject: {fileID: 8727779995914441715, guid: 96cc4a9df2700c94abca0ddca77c9ad6, type: 3}
+  soundFXObject: {fileID: 8056452683210046696, guid: 3b7ee04b523d9c641ae9a0d7ce85de13, type: 3}
   sounds:
   - {fileID: 11400000, guid: 53f703ccfb603a94f842695d97f69939, type: 2}
   - {fileID: 11400000, guid: 262cc8128afe1854db588900af5545bd, type: 2}
@@ -2641,7 +2641,19 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents:
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1810918599012098447, guid: ee256bdf0a284b148a585f7a2057dbb2, type: 3}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: InputMove
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 493d076b-324e-4705-a87d-5a26c6a5d8f4
     m_ActionName: 'Fighting/Move[/DualShock4GamepadHID/leftStick,/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
   - m_PersistentCalls:
