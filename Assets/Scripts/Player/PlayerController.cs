@@ -1,17 +1,17 @@
 using NUnit.Framework;
-using System.Linq;
-using UnityEngine;
-using UnityEngine.InputSystem;
+using NUnit.Framework.Internal;
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine.SceneManagement;
-using System;
-using UnityEngine.EventSystems;
-using Unity.VisualScripting;
-using UnityEngine.Assertions;
-using Unity.Mathematics;
+using System.Linq;
 using System.Security.Cryptography;
-using NUnit.Framework.Internal;
+using Unity.Mathematics;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.Assertions;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -136,10 +136,6 @@ public class PlayerController : MonoBehaviour
 
             pinsList.Add(go);
 
-            //pinsList.Add(new GameObject());
-            //pinsList.Last<GameObject>().AddComponent<PinImplementation>().pin = p;
-            //pinsList.Last<GameObject>().name = p.name;
-
             if (pinsList.Count != 0) Debug.Log(pinsList.Last<GameObject>().GetComponent<PinImplementation>().name + " appened to list");
         }
     }
@@ -225,6 +221,9 @@ public class PlayerController : MonoBehaviour
     {
         // assignments
         moveDirection = moveAction.ReadValue<Vector2>().normalized;
+
+        // swap
+        if (swapAction.WasPerformedThisDynamicUpdate()) Swap();
 
         // aiming gun & pin
         if (aimGunAction.ReadValue<Vector2>().normalized.x != 0 || aimGunAction.ReadValue<Vector2>().normalized.y != 0)
@@ -380,22 +379,17 @@ public class PlayerController : MonoBehaviour
     // character swapping
     public void Swap()
     {
-        bool recolour = false;
-
         if (!canSwap) return;
 
-        if (focusedPlayer == null)
+        focusedPlayer = (focusedPlayer == playerChar1 ? playerChar1 : playerChar2);
+
+        if (focusedPlayer.GetComponent<SpriteRenderer>().color != Color.white)
         {
-            focusedPlayer = playerChar1;
+            (focusedPlayer == playerChar1 ? playerChar2 : playerChar1).GetComponent<SpriteRenderer>().color = 
+                focusedPlayer.GetComponent<SpriteRenderer>().color;
+            focusedPlayer.GetComponent<SpriteRenderer>().color = Color.white;
         }
 
-        var color = focusedPlayer.GetComponent<SpriteRenderer>().color;
-
-        if (color != Color.white)
-        {
-
-            color = Color.white;
-        }
 
 
         if (playerChar2 != null && focusedPlayer == playerChar1)
@@ -406,7 +400,6 @@ public class PlayerController : MonoBehaviour
             focusedPlayer = playerChar1;
         }
 
-        if (recolour) focusedPlayer.GetComponent<SpriteRenderer>().color = color;
         focusedPlayer.rigidbody.linearVelocity = Vector2.zero;
         SFXManager.Play("swap", transform);
         cameraFocus();
@@ -515,38 +508,13 @@ public class PlayerController : MonoBehaviour
     {
         if (context.performed)
         {
-
-            //bool recolour = false;
-
-            if (!canSwap) return;
-
-            /*var color = focusedPlayer.GetComponent<SpriteRenderer>().color;
-
-            if (color != Color.white)
-            {
-                focusedPlayer.GetComponent<SpriteRenderer>().color = Color.white;
-            }*/
-
-
-            if (playerChar2 != null && focusedPlayer == playerChar1)
-            {
-                focusedPlayer = playerChar2;
-            }
-            else if (playerChar1 != null && focusedPlayer == playerChar2)
-            {
-                focusedPlayer = playerChar1;
-            }
-
-            //if (recolour) focusedPlayer.GetComponent<SpriteRenderer>().color = color;
-            //focusedPlayer.rigidbody.linearVelocity = Vector2.zero;
-            //SFXManager.instance.PlaySFXClip(getFocusedPlayer().swapSound, transform, 1f);
-            cameraFocus();
+            
         }
     }
 
     public void InputMeleeOne(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.action.WasPerformedThisDynamicUpdate())
         {
             getFocusedPlayer().meleeOneSlash();
         }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: emptyMag
   m_EditorClassIdentifier: Assembly-CSharp::Sound
   soundName: emptyMag
-  sfx: {fileID: 8300000, guid: 167db1abefc7701438647a499968725c, type: 3}
+  sfx: {fileID: 8300000, guid: 8d7c2e47af07e6b40be2a0239dbac316, type: 3}
   type: 1
   loop: 0
   volume: 1

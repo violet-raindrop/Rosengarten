@@ -103,12 +103,13 @@ public class SFXManager : MonoBehaviour
 
         // play it!
         audioSource.Play();
+        audioSource.loop = sound.loop;
 
         // get the length of the clip to destroy it once it has passed if doesnt loop
         if (!sound.loop)
         {
             float clipLength = audioSource.clip.length;
             Destroy(audioSource.gameObject, clipLength);
-        }
+        } 
     }
 }

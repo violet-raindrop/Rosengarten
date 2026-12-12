@@ -3,12 +3,13 @@ using UnityEngine;
 public class MeleeAttack : MonoBehaviour
 {
     int ATK;
+    public float durationInSeconds = 0.3f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // destroying object quickly so slash doesnt stay in game for too long
-        Destroy(gameObject, 0.3f);
+        Destroy(gameObject, durationInSeconds);
     }
 
     void OnTriggerEnter2D(Collider2D collision)

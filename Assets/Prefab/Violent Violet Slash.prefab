@@ -165,7 +165,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -235,3 +235,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcba3b0e02495ca448ee731415ff4ee0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ViolentVioletSlash
+  durationInSeconds: 0.3
