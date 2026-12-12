@@ -20,3 +20,5 @@ MonoBehaviour:
   usages: 1
   behaviour: {fileID: 2257046923215679987, guid: d13fc9d5263128a4ab09940b319d36d3, type: 3}
   input: {fileID: 11400000, guid: 5a2548944c192124e947497e7e2e6dbe, type: 2}
+  soundEffect: melee
+  timeBetweenUses: 0.15

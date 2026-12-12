@@ -9,18 +9,12 @@ public class PinImplementation : MonoBehaviour
     public Player player;
     private float timeBetweenTries;
     private PinInput pinInput;
-    private float cooldown;
-    private float timeStamp;
+    [HideInInspector] public float cooldown;
     private int totalUsages;
     private int usagesLeft;
     private bool canPerformPin;
     private int totalTries;
     private int tries;
-    static private bool canTryVertical = true;
-    static private bool canTryHorizontal = true;
-    static private bool canTryRotational = true;
-    static private bool canTryTap = true;
-    static private bool canTryScratch = true;
     [HideInInspector] public bool canTry = true;
     private bool triedDirection1;
     private bool triedDirection2;
@@ -105,7 +99,6 @@ public class PinImplementation : MonoBehaviour
 
         float angle = Mathf.Atan2(aim.y, aim.x);
         bool resetAlarm = false;
-
 
         switch (pin.input.style)
         {
@@ -332,12 +325,12 @@ public class PinImplementation : MonoBehaviour
         --usagesLeft;
         SFXManager.Play(pin.soundEffect, transform);
 
+        Debug.Log("Pin performed: " + pin.name);
+
         if (usagesLeft <= 0)
         {
             StartCoroutine(StartCooldown());
         }
-
-        Debug.Log("Pin performed: " + pin.name);
     }
 
     public int getUsagesLeft()
@@ -363,8 +356,8 @@ public class PinImplementation : MonoBehaviour
     {
         canTry = false;
 
-            yield return new WaitForSeconds(timeBetweenTries);
+        yield return new WaitForSeconds(timeBetweenTries);
 
-            canTry = true;
+        canTry = true;
     }
 }

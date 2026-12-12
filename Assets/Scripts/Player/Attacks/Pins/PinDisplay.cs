@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
+using System.Collections;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public class PinDisplay : MonoBehaviour
 {
@@ -32,7 +34,7 @@ public class PinDisplay : MonoBehaviour
 
         if (!pinImpl.pinOffCooldown())
         {
-            icon.color = new Vector4(0.6f, 0.6f, 0.6f, 0.7f);
+            icon.color = Vector4.one * 0.67f; 
         }
         else
         {
