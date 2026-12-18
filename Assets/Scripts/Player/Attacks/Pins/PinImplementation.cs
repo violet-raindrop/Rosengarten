@@ -1,14 +1,19 @@
 using System.Collections;
+using Unity.Scripting.LifecycleManagement;
 using Unity.VisualScripting;
 using UnityEngine;
 using static UnityEngine.EventSystems.EventTrigger;
 
 public class PinImplementation : MonoBehaviour
 {
+    // pin data
     public Pin pin;
+    // player who owns the pin
     public Player player;
-    private float timeBetweenTries;
+    // pin input data and related variables
     private PinInput pinInput;
+    // time between attempts
+    private float timeBetweenTries;
     [HideInInspector] public float cooldown;
     private int totalUsages;
     private int usagesLeft;
@@ -21,8 +26,11 @@ public class PinImplementation : MonoBehaviour
     private bool triedDirection2;
     private bool triedDirection3;
     private bool triedDirection4;
+
+    // object with script that performs behavioru
     private PinBehaviour behaviour;
 
+    // simple constructor
     public PinImplementation(Pin newPin)
     {
         pin = newPin;
@@ -31,14 +39,18 @@ public class PinImplementation : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // initializing to data
         cooldown = pin.cooldown;
         totalUsages = pin.usages;
         usagesLeft = totalUsages;
         pinInput = pin.input;
         timeBetweenTries = pin.timeBetweenUses;
+
+        // flag initialization
         canPerformPin = true;
         canTry = true;
 
+        // initializing total tries to input style of pin
         switch (pin.input.style)
         {
             case InputStyle.Horizontal:
@@ -64,24 +76,27 @@ public class PinImplementation : MonoBehaviour
                 break;
         }
 
+        // tries initialization
         tries = totalTries;
-
         triedDirection1 = false;
         triedDirection2 = false;
         triedDirection3 = false;
         triedDirection4 = false;
 
+        // object that has script of behaviour
         behaviour = Instantiate(pin.behaviour, transform);
     }
 
     public bool Try(Vector2 aim) // returns true if performing action, false otherwise
     {
+        // if pin is on cooldown, instantly return
         if (!canPerformPin)
         {
             Debug.Log("Cannot try pin " + pin.name + ", because it is on cooldown");
             return false;
         }
 
+        // if try is on cooldown, instantly return
         if (!canTry)
         {
             return false;
@@ -89,34 +104,37 @@ public class PinImplementation : MonoBehaviour
 
         Debug.Log("Trying pin: " + pin.name);
 
+        // angle of pin aim
         float angle = Mathf.Atan2(aim.y, aim.x);
+
+        // direction as integer 0-3 (enum)
         TapDirection direct = directionOfAngle(angle);
+
+        // if resetAlarm is true, it means the pin has been tried and will reset its tries back to its total
+        // for it to not reset, the cursor must be aimed in the right direction (depends on input style)
         bool resetAlarm = false;
 
+        // switch case!
         switch (pin.input.style)
         {
+            // must input left and right for pin to activate
             case InputStyle.Horizontal:
                 resetAlarm = tries == 1;
 
-                if (Mathf.Abs(angle) <= (Mathf.PI / 4f))
+                if (!triedDirection1 && Mathf.Abs(angle) <= (Mathf.PI / 4f))
                 {
                     resetAlarm = false;
 
-                    if (!triedDirection1)
-                    {
-                        triedDirection1 = true;
-                        --tries;
-                    }
+                    triedDirection1 = true;
+                    --tries;
                 }
-                else if (!triedDirection2 && (Mathf.Abs(angle) >= (Mathf.PI * 3f / 4f)))
+                
+                if (!triedDirection2 && (Mathf.Abs(angle) >= (Mathf.PI * 3f / 4f)))
                 {
                     resetAlarm = false;
 
-                    if (!triedDirection2)
-                    {
-                        triedDirection2 = true;
-                        --tries;
-                    }
+                    triedDirection2 = true;
+                    --tries;
                 }
 
                 if (resetAlarm)
@@ -125,6 +143,8 @@ public class PinImplementation : MonoBehaviour
                     StartCoroutine(TryCooldown());
 
                 break;
+
+            // must input up and down for pin to activate
             case InputStyle.Vertical:
                 resetAlarm = tries == 1;
 
@@ -132,20 +152,17 @@ public class PinImplementation : MonoBehaviour
                 {
                     resetAlarm = false;
 
-                    if (!triedDirection1)
-                    {
-                        triedDirection1 = true;
-                        --tries;
-                    }
-                } else if (!triedDirection2 && (-angle >= (Mathf.PI / 4f) && -angle <= (Mathf.PI * 3f / 4f)))
+                    triedDirection1 = true;
+                    --tries;
+                } 
+                
+                if (!triedDirection2 && (-angle >= (Mathf.PI / 4f) && -angle <= (Mathf.PI * 3f / 4f)))
                 {
                     resetAlarm = false;
 
-                    if (!triedDirection2)
-                    {
-                        triedDirection2 = true;
-                        --tries;
-                    }
+
+                    triedDirection2 = true;
+                    --tries;
                 }
 
                 if (resetAlarm)
@@ -154,9 +171,12 @@ public class PinImplementation : MonoBehaviour
                     StartCoroutine(TryCooldown());
 
                 break;
+
+            // must input clockwise fasion (i.e., right -> down -> left -> up) for pin to activate
             case InputStyle.Clockwise:
                 resetAlarm = tries <= totalTries - 1;
 
+                // sets the original direction
                 if (!triedDirection1)
                 {
                     resetAlarm = false;
@@ -166,14 +186,17 @@ public class PinImplementation : MonoBehaviour
 
                     Debug.Log("Tried direction 1: " + pin.name);
                 }
+                // iterates between directions
                 else if (direct == (TapDirection)(((int) originalAngle - 1) % 4))
                 {
+                    // new direction that fits clockwise circle, and thus will not reset
                     resetAlarm = false;
 
                     originalAngle = direct;
                     --tries;
                 }
 
+                // only resets or tries if angle is a new angle
                 if (directionOfAngle(angle) != originalAngle)
                 {
                     if (resetAlarm)
@@ -182,9 +205,12 @@ public class PinImplementation : MonoBehaviour
                         StartCoroutine(TryCooldown());
                 }
                 break;
+
+            // must input counter-clockwise fasion (i.e., right -> up -> left -> down) for pin to activate
             case InputStyle.Counterclockwise:
                 resetAlarm = tries <= totalTries - 1;
 
+                // sets the original direction
                 if (!triedDirection1)
                 {
                     resetAlarm = false;
@@ -194,14 +220,17 @@ public class PinImplementation : MonoBehaviour
 
                     Debug.Log("Tried direction 1: " + pin.name);
                 }
+                // iterates between directions
                 else if (direct == (TapDirection)(((int)originalAngle + 1) % 4))
                 {
+                    // new direction that fits clockwise circle, and thus will not reset
                     resetAlarm = false;
 
                     originalAngle = direct;
                     --tries;
                 }
 
+                // only resets or tries if angle is a new angle
                 if (directionOfAngle(angle) != originalAngle)
                 {
                     if (resetAlarm)
@@ -210,6 +239,8 @@ public class PinImplementation : MonoBehaviour
                         StartCoroutine(TryCooldown());
                 }
                 break;
+
+            // scratch and tap unimplemented
             case InputStyle.Scratch:
                 /*
                 if (!triedDirection1)
@@ -339,6 +370,7 @@ public class PinImplementation : MonoBehaviour
             default: break;
         }
 
+        // if all tries are consumed, perform pin
         if (tries == 0)
         {
             ResetTries();
@@ -346,11 +378,13 @@ public class PinImplementation : MonoBehaviour
             return true;
         } else
         {
+            // the pin did not necessarily fail to perform, it just means that this current try failed to perform an action
             Debug.Log("Pin failed: " + pin.name);
             return false;
         }
     }
 
+    // converts angle (between -pi and pi) to a simple direction
     private TapDirection directionOfAngle(float angle)
     {
         if (Mathf.Abs(angle) <= (Mathf.PI / 4f))
@@ -363,6 +397,7 @@ public class PinImplementation : MonoBehaviour
             return TapDirection.Left;
     }
 
+    // reset all tries
     public void ResetTries()
     {
         tries = totalTries;
@@ -374,6 +409,7 @@ public class PinImplementation : MonoBehaviour
         Debug.Log("Pin reset: " + pin.name);
     }
 
+    // perform action by calling behaviour object's performPin()
     void PerformAction()
     {
         if (!canPerformPin) { 
@@ -393,6 +429,7 @@ public class PinImplementation : MonoBehaviour
         }
     }
 
+    // simple getters
     public int getUsagesLeft()
     {
         return usagesLeft;
@@ -402,6 +439,8 @@ public class PinImplementation : MonoBehaviour
     {
         return canPerformPin;
     }
+
+    // cooldown functions
     public IEnumerator StartCooldown()
     {
         canPerformPin = false;

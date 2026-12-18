@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class ButtonManager : MonoBehaviour
 {
+    // various button functions to be pressed
     public void TitleScreen()
     {
         SceneManager.LoadScene("TitleScreen");

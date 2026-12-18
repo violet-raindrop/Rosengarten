@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// pin that instantiates a hurtbox to hurt enemies
 public class SingleAttack : PinBehaviour
 {
     public MeleeAttack attack;

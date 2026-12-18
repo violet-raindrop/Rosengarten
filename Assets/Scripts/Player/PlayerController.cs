@@ -18,13 +18,23 @@ public class PlayerController : MonoBehaviour
     // Players
     public Player playerChar1;
     public Player playerChar2;
+
+    // simple bools
     [HideInInspector] public bool onFirstPlayer = true;
     [HideInInspector] public bool canSwap = true;
+
+    // reference to current player
     public Player focusedPlayer;
+    
+    // camera shenanigans
     public Camera camera;
     private CameraFollow cameraFollow;
+
+    // for focus cursor
     public float maxPlayerDistance = 3f;
     public float maxEnemyRadius = 4f;
+
+    // pins (you apply pins to each player, not this script. this simply grabs them)
     [HideInInspector] public List<GameObject> player1Pins;
     [HideInInspector] public List<GameObject> player2Pins;
 
@@ -72,7 +82,7 @@ public class PlayerController : MonoBehaviour
     public float shootXMagnitude;
     public float shootYMagnitude;
 
-    // pin stuff
+    // pin diplay
     public PinDisplayList pinDisplay;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -81,6 +91,7 @@ public class PlayerController : MonoBehaviour
         if (focusedPlayer == null)
             focusedPlayer = playerChar1;
 
+        // cameras
         cameraFollow = camera.GetComponent<CameraFollow>();
         cameraFocus();
         DetectForFocus();
@@ -92,26 +103,33 @@ public class PlayerController : MonoBehaviour
         inIFrames = false;
         inGracePeriod = false;
 
+        // input system
         moveAction.Enable();
         swapAction.Enable();
         aimGunAction.Enable();
         scratchAction.Enable();
         pinAction.Enable();
 
+        // instantiates a pin cursor
         if (pinCursorPrefab != null) pinCursor = Instantiate(pinCursorPrefab, transform);
 
+        // creating lists for pins
         CreatePinList(playerChar1);
         CreatePinList(playerChar2);
 
+        // gui for pins
         if (pinDisplay != null) pinDisplay.SendPins(this);
 
         Debug.Log("Done appending pins");
     }
 
+    // creating pins
     void CreatePinList(Player player)
     {
+        // pins
         List<GameObject> pinsList = null;
 
+        // setting pins
         if (playerChar1 == player)
         {
             player1Pins = new List<GameObject>();
@@ -126,6 +144,7 @@ public class PlayerController : MonoBehaviour
             Debug.Break();
         }
 
+        // instiating pin implementation for each pin
         foreach (Pin p in player.pins)
         {
             var go = Instantiate(new GameObject(), Vector2.zero, Quaternion.identity, player.transform);
@@ -203,6 +222,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // processing following movement
     void FixedUpdate()
     {
         if (playerChar2 == focusedPlayer) 
@@ -239,6 +259,7 @@ public class PlayerController : MonoBehaviour
         pinCursor.ReadInput(scratchAction);
         pinCursor.ActivateCursor(pinAction.IsPressed());
 
+        // activation of pins
         if (pinAction.IsPressed() && scratchAction.ReadValue<Vector2>().magnitude >= 0.75f)
         {
             if (focusedPlayer == playerChar1)
@@ -277,6 +298,7 @@ public class PlayerController : MonoBehaviour
             }
         } else if (pinAction.WasReleasedThisDynamicUpdate())
         {
+            // resetting pins if no longer scratching
             if (focusedPlayer == playerChar1)
                 foreach (GameObject p in player1Pins)
                     p.GetComponent<PinImplementation>().ResetTries();
@@ -379,6 +401,7 @@ public class PlayerController : MonoBehaviour
             p.GetComponent<PinImplementation>().ResetTries();
         }
 
+        // swaps colours
         if (focusedPlayer.GetComponent<SpriteRenderer>().color != Color.white)
         {
             (focusedPlayer == playerChar1 ? playerChar2 : playerChar1).GetComponent<SpriteRenderer>().color = 

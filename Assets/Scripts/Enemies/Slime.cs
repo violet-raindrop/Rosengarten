@@ -17,9 +17,10 @@ public class Enemy : MonoBehaviour
     // Timer for getting hurt
     public int hurtAnimDuration = 5;
     private int hurtTimer;
+
+    // animation flags
     private bool isHurt;
     private bool isDead;
-    public AudioClip dieSound;
 
     // Movement and AI
     public float moveScalar = 45.0f;
@@ -28,12 +29,15 @@ public class Enemy : MonoBehaviour
     Vector2 moveDirection;
     Vector2 targetDistance;
     public PlayerController target;
+
+    // dashing AI
     public float detectionRadius = 5.0f;
     bool dashReady;
     public int dashCooldown = 75;
     int dashTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // initializations
     void Start()
     {
         isHurt = false;

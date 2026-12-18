@@ -210,7 +210,7 @@ GameObject:
   - component: {fileID: 774987301}
   - component: {fileID: 774987300}
   m_Layer: 5
-  m_Name: Contros
+  m_Name: Controls
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -259,12 +259,24 @@ MonoBehaviour:
 
     Arrow Keys: Aim Gun
 
-    Q: Melee
+    Q: Primary Melee
 
-    E: Shoot
+    E:
+    Secondary Melee
+
+    Left Click: Scratch Pin
+
+    Right Click: Shoot
 
     Left
     Shift: Dash
+
+    Space: Swap Characters
+
+    Tab: Focus
+
+    Z and C: Iterate
+    Focus through Enemies
 
     Escape: Quit to Title'
   m_isRightToLeft: 0
@@ -293,7 +305,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 98.65
+  m_fontSize: 69.4
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1

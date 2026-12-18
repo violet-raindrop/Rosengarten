@@ -23,12 +23,6 @@ public class Player : MonoBehaviour
     public int ammo;
     public int basicSlashes;
 
-    // Sounds
-    public AudioClip dashSound;
-    public AudioClip meleeSound;
-    public AudioClip hurtSound;
-    public AudioClip swapSound;
-
     // Slash stuff
     public float slashCooldown = 0.5f;
     bool canSlash;
@@ -212,6 +206,8 @@ public class Player : MonoBehaviour
         SFXManager.Play("melee", transform);
 
         float angle = Vector2.SignedAngle(new Vector2(1, 0), meleeDirection.normalized);
+
+        // get melee attack from attack string
         MeleeAttack v = Instantiate(basicAttackString.attacks[basicAttackString.attacks.Length - basicSlashes], 
             transform.position, transform.rotation, transform);
         v.SetDamage(ATK * 3);
@@ -226,6 +222,7 @@ public class Player : MonoBehaviour
         }
     }
 
+    // hurtbox for when not controlled
     public void meleeTwoSlash()
     {
         if (!canSlash || isDead || controller.getFocusedEnemy() == null) return;
@@ -244,13 +241,18 @@ public class Player : MonoBehaviour
         rigidbody.AddForce(distance.normalized * dashScalar);
     }
 
+    // die
     public void Die()
     {
+        // dies
         if (isDead) return;
+        // is dead
         isDead = true;
+        // dead people can't move (apparently)
         rigidbody.linearVelocity = Vector2.zero;
     }
 
+    // coroutine
     private IEnumerator StartSlashCooldown()
     {
         canSlash = false;

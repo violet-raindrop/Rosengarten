@@ -8,9 +8,9 @@ public enum SoundType { Music, SoundEffect }; // determines type of sound and ho
 public class Sound : ScriptableObject
 {
     public string soundName; // key
-    public AudioClip sfx;
-    public SoundType type;
-    public bool loop;
+    public AudioClip sfx;    // the actual sound
+    public SoundType type;   // music or sound (for volume management)
+    public bool loop;        // if it loops or not
     [Range(0f, 1f)]
-    public float volume;
+    public float volume;     // volume (wow)
 }

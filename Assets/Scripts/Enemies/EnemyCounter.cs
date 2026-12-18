@@ -3,6 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// script that counts all enemies and counts down when enemy dies
 public class EnemyCounter : MonoBehaviour
 {
     int numEnemy = -1;

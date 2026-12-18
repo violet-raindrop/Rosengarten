@@ -49,15 +49,17 @@ public class SFXManager : MonoBehaviour
             sfxVolume = (PlayerPrefs.GetInt("SFXVolume") * masterVolume) / 100;
     }
 
-    // instanitating (playing) a sound 
+    // instanitating (playing) a sound via a passed string
     static public void Play(string soundName, Transform spawnTransform)
     {
+        // if playing sound without a manager, make new one
         if (instance == null)
             instance = new SFXManager();
 
         // searching for sound by the passed key (string)
         Sound sound = null;
 
+        // searching for sound
         foreach (Sound s in instance.sounds)
         {
             if (s.soundName == soundName)
@@ -74,11 +76,13 @@ public class SFXManager : MonoBehaviour
             return;
         }
         else
-            Play(sound, spawnTransform);
+            Play(sound, spawnTransform); // play sound via scriptable object
     }
 
+    // actual play sound method
     static public void Play(Sound sound, Transform spawnTransform)
     {
+        // if playing sound without a manager, make new one
         if (instance == null)
             instance = new SFXManager();
 
@@ -113,6 +117,8 @@ public class SFXManager : MonoBehaviour
         } 
     }
 
+    // checking if music is playing
+    // returns true if so
     static public bool musicIsPlaying ()
     {
         if (instance != null)
@@ -125,6 +131,7 @@ public class SFXManager : MonoBehaviour
         return false;
     }
 
+    // stop all looping sounds (including music)
     static public void stopMusic()
     {
         foreach (Transform child in instance.transform)
@@ -135,6 +142,7 @@ public class SFXManager : MonoBehaviour
         }
     }
 
+    // stop every sound
     static public void stopAllSounds()
     {
         foreach (Transform child in instance.transform)
