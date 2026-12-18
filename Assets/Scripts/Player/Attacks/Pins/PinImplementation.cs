@@ -22,6 +22,7 @@ public class PinImplementation : MonoBehaviour
     private bool triedDirection3;
     private bool triedDirection4;
     private TapDirection originalDirection;
+    private PinBehaviour behaviour;
 
     public PinImplementation(Pin newPin)
     {
@@ -70,6 +71,8 @@ public class PinImplementation : MonoBehaviour
         triedDirection2 = false;
         triedDirection3 = false;
         triedDirection4 = false;
+
+        behaviour = Instantiate(pin.behaviour, transform);
     }
 
     public bool Try(Vector2 aim) // returns true if performing action, false otherwise
@@ -335,7 +338,7 @@ public class PinImplementation : MonoBehaviour
     {
         if (!canPerformPin) return;
 
-        pin.behaviour.performPin(pin, transform.position, player);
+        behaviour.performPin(pin, transform.position, player);
         --usagesLeft;
         SFXManager.Play(pin.soundEffect, transform);
 
