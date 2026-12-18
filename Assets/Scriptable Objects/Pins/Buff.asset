@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c89d1e7fdaf64eb4e9d89a4dcbaea3b8, type: 3}
   m_Name: Buff
   m_EditorClassIdentifier: Assembly-CSharp::Pin
-  name: Vertical Scratch 2
-  desc: Performs a basic attack
+  name: ATK Buff
+  desc: Buffs the player's ATK for 5 seconds
   icon: {fileID: 21300000, guid: 0b381376aa7f418449a0425817f52e88, type: 3}
-  ATK: 1
-  cooldown: 5
-  usages: 2
-  behaviour: {fileID: 2257046923215679987, guid: af7c8ee4261085549be987736a1dffab, type: 3}
-  input: {fileID: 11400000, guid: 5a2548944c192124e947497e7e2e6dbe, type: 2}
-  soundEffect: melee
+  ATK: 0
+  cooldown: 7.5
+  usages: 1
+  behaviour: {fileID: 8449393080065493460, guid: 3b6efc34005db534085d3cabd55a7c34, type: 3}
+  input: {fileID: 11400000, guid: 12ddd4a2be4455f44a7978e4e0c3b23a, type: 2}
+  soundEffect: bubble
   timeBetweenUses: 0.15

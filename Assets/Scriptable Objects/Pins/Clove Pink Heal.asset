@@ -15,10 +15,10 @@ MonoBehaviour:
   name: Clove Pink Heal
   desc: Performs a small heal
   icon: {fileID: 21300000, guid: 7112c2135ca76c145ad2e9f385865c33, type: 3}
-  ATK: 10
-  cooldown: 5
+  ATK: 3
+  cooldown: 15
   usages: 1
   behaviour: {fileID: -4033017994534847785, guid: 931b2770bafa52845b09b2edb4e27ea5, type: 3}
-  input: {fileID: 11400000, guid: 5a3588354a247bf41836b1fa7d0118df, type: 2}
+  input: {fileID: 11400000, guid: ab2d547c56c548a499efd3ad99e40688, type: 2}
   soundEffect: bubble
   timeBetweenUses: 0.15

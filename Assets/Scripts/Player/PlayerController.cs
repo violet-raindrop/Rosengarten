@@ -374,7 +374,10 @@ public class PlayerController : MonoBehaviour
     {
         if (!canSwap) return;
 
-        focusedPlayer = (focusedPlayer == playerChar1 ? playerChar1 : playerChar2);
+        foreach (GameObject p in (focused == playerChar1 ? player1Pins : player2Pins))
+        {
+            p.GetComponent<PinImplementation>().ResetTries();
+        }
 
         if (focusedPlayer.GetComponent<SpriteRenderer>().color != Color.white)
         {
@@ -383,15 +386,7 @@ public class PlayerController : MonoBehaviour
             focusedPlayer.GetComponent<SpriteRenderer>().color = Color.white;
         }
 
-
-
-        if (playerChar2 != null && focusedPlayer == playerChar1)
-        {
-            focusedPlayer = playerChar2;
-        } else if (playerChar1 != null && focusedPlayer == playerChar2)
-        {
-            focusedPlayer = playerChar1;
-        }
+        focusedPlayer = (focusedPlayer == playerChar1 ? playerChar2 : playerChar1);
 
         focusedPlayer.rigidbody.linearVelocity = Vector2.zero;
         SFXManager.Play("swap", transform);

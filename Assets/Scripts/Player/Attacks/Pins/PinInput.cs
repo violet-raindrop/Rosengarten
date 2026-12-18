@@ -1,7 +1,7 @@
 using UnityEngine;
 
 public enum InputStyle { Horizontal, Vertical, Clockwise, Counterclockwise, Scratch, Tap }
-public enum TapDirection { Up, Down, Left, Right }
+public enum TapDirection { Right, Up, Left, Down }
 
 [CreateAssetMenu(fileName = "PinInput", menuName = "Scriptable Objects/PinInput")]
 public class PinInput : ScriptableObject

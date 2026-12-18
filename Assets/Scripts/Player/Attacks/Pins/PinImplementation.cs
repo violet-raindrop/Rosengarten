@@ -15,13 +15,12 @@ public class PinImplementation : MonoBehaviour
     private bool canPerformPin;
     private int totalTries;
     private int tries;
-    private float originalAngle; // for clockwise and counterclockwise inputs
+    private TapDirection originalAngle; // for clockwise and counterclockwise inputs
     [HideInInspector] public bool canTry = true;
     private bool triedDirection1;
     private bool triedDirection2;
     private bool triedDirection3;
     private bool triedDirection4;
-    private TapDirection originalDirection;
     private PinBehaviour behaviour;
 
     public PinImplementation(Pin newPin)
@@ -39,7 +38,7 @@ public class PinImplementation : MonoBehaviour
         timeBetweenTries = pin.timeBetweenUses;
         canPerformPin = true;
         canTry = true;
-        
+
         switch (pin.input.style)
         {
             case InputStyle.Horizontal:
@@ -49,10 +48,10 @@ public class PinImplementation : MonoBehaviour
                 totalTries = 2;
                 break;
             case InputStyle.Clockwise:
-                totalTries = 5;
+                totalTries = 3;
                 break;
             case InputStyle.Counterclockwise:
-                totalTries = 5;
+                totalTries = 3;
                 break;
             case InputStyle.Scratch:
                 totalTries = 3;
@@ -91,6 +90,7 @@ public class PinImplementation : MonoBehaviour
         Debug.Log("Trying pin: " + pin.name);
 
         float angle = Mathf.Atan2(aim.y, aim.x);
+        TapDirection direct = directionOfAngle(angle);
         bool resetAlarm = false;
 
         switch (pin.input.style)
@@ -155,32 +155,60 @@ public class PinImplementation : MonoBehaviour
 
                 break;
             case InputStyle.Clockwise:
-                /*resetAlarm = tries <= 4;
+                resetAlarm = tries <= totalTries - 1;
 
                 if (!triedDirection1)
                 {
                     resetAlarm = false;
                     triedDirection1 = true;
-                    --tries;
-                    originalAngle = angle;
+                    tries = totalTries - 1;
+                    originalAngle = directionOfAngle(angle);
+
+                    Debug.Log("Tried direction 1: " + pin.name);
                 }
-                else if (!triedDirection2 && (-angle >= (Mathf.PI / 4f) && -angle <= (Mathf.PI * 3f / 4f)))
+                else if (direct == (TapDirection)(((int) originalAngle - 1) % 4))
                 {
                     resetAlarm = false;
 
-                    if (!triedDirection2)
-                    {
-                        triedDirection2 = true;
-                        --tries;
-                    }
+                    originalAngle = direct;
+                    --tries;
                 }
 
-                if (resetAlarm)
-                    ResetTries();
-                else
-                    StartCoroutine(TryCooldown());*/
+                if (directionOfAngle(angle) != originalAngle)
+                {
+                    if (resetAlarm)
+                        ResetTries();
+                    else
+                        StartCoroutine(TryCooldown());
+                }
                 break;
             case InputStyle.Counterclockwise:
+                resetAlarm = tries <= totalTries - 1;
+
+                if (!triedDirection1)
+                {
+                    resetAlarm = false;
+                    triedDirection1 = true;
+                    tries = totalTries - 1;
+                    originalAngle = directionOfAngle(angle);
+
+                    Debug.Log("Tried direction 1: " + pin.name);
+                }
+                else if (direct == (TapDirection)(((int)originalAngle + 1) % 4))
+                {
+                    resetAlarm = false;
+
+                    originalAngle = direct;
+                    --tries;
+                }
+
+                if (directionOfAngle(angle) != originalAngle)
+                {
+                    if (resetAlarm)
+                        ResetTries();
+                    else
+                        StartCoroutine(TryCooldown());
+                }
                 break;
             case InputStyle.Scratch:
                 /*
@@ -323,6 +351,18 @@ public class PinImplementation : MonoBehaviour
         }
     }
 
+    private TapDirection directionOfAngle(float angle)
+    {
+        if (Mathf.Abs(angle) <= (Mathf.PI / 4f))
+            return TapDirection.Right;
+        else if (angle >= (Mathf.PI / 4f) && angle <= (Mathf.PI * 3f / 4f))
+            return TapDirection.Up;
+        else if (-angle >= (Mathf.PI / 4f) && -angle <= (Mathf.PI * 3f / 4f))
+            return TapDirection.Down;
+        else 
+            return TapDirection.Left;
+    }
+
     public void ResetTries()
     {
         tries = totalTries;
@@ -336,7 +376,10 @@ public class PinImplementation : MonoBehaviour
 
     void PerformAction()
     {
-        if (!canPerformPin) return;
+        if (!canPerformPin) { 
+            triedDirection1 = triedDirection2 = triedDirection3 = triedDirection4 = false;
+            return;
+        }
 
         behaviour.performPin(pin, transform.position, player);
         --usagesLeft;

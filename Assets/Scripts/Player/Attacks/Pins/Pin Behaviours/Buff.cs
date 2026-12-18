@@ -10,7 +10,7 @@ public class Buff : PinBehaviour
     public float durationInSeconds = 10;
     private int oldStat;
     private Player player;
-    public bool buffIsActive;
+    public bool  buffIsActive;
 
     public override void performPin(Pin pin, Vector2 position, Player buffedPlayer)
     {
