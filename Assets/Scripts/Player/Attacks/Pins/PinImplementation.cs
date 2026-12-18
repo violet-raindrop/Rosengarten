@@ -15,6 +15,7 @@ public class PinImplementation : MonoBehaviour
     private bool canPerformPin;
     private int totalTries;
     private int tries;
+    private float originalAngle; // for clockwise and counterclockwise inputs
     [HideInInspector] public bool canTry = true;
     private bool triedDirection1;
     private bool triedDirection2;
@@ -69,17 +70,6 @@ public class PinImplementation : MonoBehaviour
         triedDirection2 = false;
         triedDirection3 = false;
         triedDirection4 = false;
-    }
-
-    // Update is called once per frame
-    void FixedUpdate()
-    {
-        /*if (!canPerformPin && timeStamp <= Time.time)
-        {
-            timeStamp = 0;
-            canPerformPin = true;
-            usagesLeft = totalUsages;
-        }*/
     }
 
     public bool Try(Vector2 aim) // returns true if performing action, false otherwise
@@ -162,6 +152,30 @@ public class PinImplementation : MonoBehaviour
 
                 break;
             case InputStyle.Clockwise:
+                /*resetAlarm = tries <= 4;
+
+                if (!triedDirection1)
+                {
+                    resetAlarm = false;
+                    triedDirection1 = true;
+                    --tries;
+                    originalAngle = angle;
+                }
+                else if (!triedDirection2 && (-angle >= (Mathf.PI / 4f) && -angle <= (Mathf.PI * 3f / 4f)))
+                {
+                    resetAlarm = false;
+
+                    if (!triedDirection2)
+                    {
+                        triedDirection2 = true;
+                        --tries;
+                    }
+                }
+
+                if (resetAlarm)
+                    ResetTries();
+                else
+                    StartCoroutine(TryCooldown());*/
                 break;
             case InputStyle.Counterclockwise:
                 break;
